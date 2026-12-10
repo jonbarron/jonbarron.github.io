@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,24 +25,36 @@
   <link rel="stylesheet" type="text/css" href="../stylesheet.css" onerror="var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Source+Code+Pro:wght@400..700&display=swap';document.head.appendChild(l)" />
   <style>
     :root {
-      --background: var(--bg, #ffffff);
-      --foreground: var(--text, #000000);
-      --card: var(--bg, #ffffff);
-      --card-foreground: var(--text, #000000);
-      --muted: var(--bg-code, #f7f7f5);
-      --muted-foreground: var(--text-muted, #555555);
+      --bg: #ffffff;
+      --text: #000000;
+      --text-muted: #555555;
       --border: #e4e4e0;
+      --border-strong: #cbd5e1;
+      --accent: #1772d0;
+      --accent-hover: #f09228;
+      --accent-wash: #f4f8ff;
+      --capsule-border: color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+      --capsule-sep: color-mix(in srgb, var(--accent) 18%, var(--border));
+      --font-sans: 'Lato', Helvetica, Arial, sans-serif;
+      --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     *, *::before, *::after {
       box-sizing: border-box;
     }
+    html {
+      background-color: var(--bg);
+      scrollbar-gutter: stable;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     body {
       margin: 0;
-      padding: 20px 16px 40px;
-      background-color: var(--background);
-      color: var(--foreground);
-      font-family: var(--font-sans, 'Lato', Helvetica, Arial, sans-serif);
+      padding: 14px 18px 32px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
       font-size: 14px;
+      line-height: 1.44;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
@@ -62,278 +74,381 @@
       display: block;
     }
     .demo-shell {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
     }
+
+    /* Header nav row */
+    .demo-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
     .demo-back {
-      margin-bottom: 12px;
       font-size: 15px;
       line-height: 1.35;
     }
     .demo-back a {
       font-size: inherit;
-      color: var(--accent, #1772d0);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .demo-back a:hover,
+    .demo-back a:focus {
+      color: var(--accent-hover);
       text-decoration: none;
     }
     @media (max-width: 640px) {
+      body {
+        padding: 12px 14px 28px;
+      }
       .demo-back {
         font-size: 14px;
       }
     }
-    .demo-back a:hover,
-    .demo-back a:focus {
-      color: var(--accent-hover, #f09228);
-      text-decoration: none;
-    }
-    html.dark .demo-back a {
-      color: #58a6ff;
-    }
-    html.dark .demo-back a:hover,
-    html.dark .demo-back a:focus {
-      color: var(--accent-hover, #f09228);
-    }
-    .controls-bar {
+
+    /* Top control bar */
+    .controls-deck {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding: 9px 12px;
-      border-radius: 4px;
-      background: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 13px;
+      margin-bottom: 14px;
     }
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-    }
-    .controls-row.with-divider {
       justify-content: space-between;
-      padding-top: 7px;
-      border-top: 1px solid var(--border);
+      gap: 8px 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .sliders-wrap {
+    .controls-row-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+    .deck-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      opacity: 0.85;
+      flex: 0 0 auto;
     }
     .ctrl-group {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      min-width: 0;
     }
-    .ctrl-group.sep {
-      border-left: 1px solid var(--border);
-      padding-left: 8px;
-    }
-    .ctrl-label {
+    .group-label {
+      font-size: 12px;
       font-weight: 700;
-      font-size: 13px;
-      color: var(--foreground);
+      letter-spacing: 0.01em;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
     }
+
+    /* Segmented button groups */
     .seg-group {
       display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border-radius: 4px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      align-items: stretch;
+      gap: 1px;
+      min-height: 27.5px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--capsule-border);
+      background: var(--capsule-sep);
+      overflow: hidden;
       max-width: 100%;
     }
     .seg-btn {
       appearance: none;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 3px;
-      padding: 3px 9px;
-      font-family: var(--font-sans, 'Lato', Helvetica, Arial, sans-serif);
-      font-size: 13px;
-      line-height: 1.3;
-      color: var(--muted-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: none;
+      border-radius: 0;
+      padding: 3px 10px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.25;
+      font-weight: 400;
+      color: var(--text);
       cursor: pointer;
-      transition: color 0.12s, background 0.12s, border-color 0.12s;
+      white-space: nowrap;
+      transition: color 0.1s ease, background-color 0.1s ease;
     }
     .seg-btn.mono {
-      font-family: var(--font-mono, 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-      font-size: 13px;
-      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 3px 9px;
     }
     .seg-btn:hover {
-      color: var(--accent-hover, #f09228);
+      color: var(--accent-hover);
     }
-    .seg-btn.is-active-amber {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: #d97706;
-      color: #78350f;
-      font-weight: 700;
+    .seg-btn.is-active {
+      background: var(--accent-wash);
+      color: var(--accent);
+      font-weight: 400;
     }
-    html.dark .seg-btn.is-active-amber {
-      background: rgba(250, 204, 21, 0.20);
-      border-color: #facc15;
-      color: #fef08a;
+    .seg-btn.is-active:hover {
+      background: var(--accent-wash);
+      color: var(--accent);
     }
-    .seg-btn.is-active-blue {
-      background: rgba(23, 114, 208, 0.13);
-      border-color: var(--accent, #1772d0);
-      color: #0d47a1;
-      font-weight: 700;
-    }
-    html.dark .seg-btn.is-active-blue {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: #60a5fa;
-      color: #dbeafe;
-    }
-    input[type="range"] {
-      width: 58px;
-      cursor: pointer;
-      accent-color: #d97706;
-    }
-    .val-readout {
-      font-family: var(--font-mono, 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--foreground);
-      display: inline-block;
-    }
-    .val-w-sm { width: 32px; }
-    .val-w-md { width: 46px; }
-    .val-w-lg { width: 48px; }
+
+    /* Frozen beta readout */
     .frozen-betas {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      border-left: 1px solid var(--border);
-      padding-left: 8px;
-      font-family: var(--font-mono, 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-      font-size: 13px;
-      color: var(--muted-foreground);
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
     .frozen-betas span + span {
       border-left: 1px solid var(--border);
       padding-left: 8px;
     }
+
+    /* Slider capsules — 4-column grid on desktop */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .slider-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 28.5px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--capsule-border);
+      background: var(--bg);
+      min-width: 0;
+      transition: border-color 0.12s ease;
+    }
+    .slider-capsule:hover,
+    .slider-capsule:focus-within {
+      border-color: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
+    }
+    .slider-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .slider-capsule input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 36px;
+      width: 100%;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .slider-capsule input[type="range"]:focus {
+      outline: none;
+    }
+    .slider-capsule input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 0;
+      background: var(--border-strong);
+      border: none;
+    }
+    .slider-capsule input[type="range"]::-moz-range-track {
+      height: 2px;
+      border-radius: 0;
+      background: var(--border-strong);
+      border: none;
+    }
+    .slider-capsule input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      margin-top: -4px;
+      border-radius: 50%;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 1.75px solid var(--accent);
+      box-shadow: 0 0 0 1px var(--bg);
+      transition: background-color 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+    .slider-capsule input[type="range"]::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 1.75px solid var(--accent);
+      box-shadow: 0 0 0 1px var(--bg);
+      transition: background-color 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+    .slider-capsule input[type="range"]:hover::-webkit-slider-thumb {
+      background: var(--accent-wash);
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .slider-capsule input[type="range"]:hover::-moz-range-thumb {
+      background: var(--accent-wash);
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .slider-capsule input[type="range"]:active::-webkit-slider-thumb {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .slider-capsule input[type="range"]:active::-moz-range-thumb {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .slider-capsule input[type="range"]:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .slider-capsule input[type="range"]:focus-visible::-moz-range-thumb {
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .val-readout {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      text-align: right;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .val-w-sm { min-width: 30px; }
+    .val-w-md { min-width: 44px; }
+    .val-w-lg { min-width: 46px; }
+
+    /* Main 2-column workspace: framed map + frameless strip tracks */
     .plots-grid {
       display: grid;
       grid-template-columns: 5fr 7fr;
-      gap: 12px;
+      gap: 18px;
       align-items: stretch;
+    }
+    .panel-map {
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .panel-strip {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    #mapCanvas {
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* Bottom utility row */
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .sliders-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .deck-dot {
+        display: none;
+      }
     }
     @media (max-width: 760px) {
       .plots-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
-      .ctrl-group.sep, .frozen-betas {
-        border-left: none;
-        padding-left: 0;
+    }
+    @media (max-width: 540px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .seg-btn {
+        white-space: normal;
+        text-align: center;
+        padding: 4px 8px;
+      }
+      .seg-btn.mono {
+        white-space: nowrap;
+        padding: 4px 7px;
       }
     }
     @media (max-width: 440px) {
       .seg-group {
         flex-wrap: wrap;
       }
-    }
-    .panel-box {
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--background);
-      overflow: hidden;
-    }
-    .panel-box.strip-panel {
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-    }
-    #mapCanvas {
-      cursor: crosshair;
-      touch-action: manipulation;
-    }
-    .footer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 7px 12px;
-      border-radius: 4px;
-      background: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .theme-btn {
-      appearance: none;
-      padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--foreground);
-      font-family: var(--font-sans, 'Lato', Helvetica, Arial, sans-serif);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.12s, color 0.12s;
-    }
-    .theme-btn:hover {
-      border-color: var(--accent-hover, #f09228);
-      color: var(--accent-hover, #f09228);
+      .seg-btn {
+        flex: 1 1 auto;
+      }
     }
   </style>
 </head>
 <body>
   <main class="demo-shell">
     <h1 class="sr-only">A Fix for Softmax and Cross-Entropy — Interactive Demo</h1>
-    <nav class="demo-back">
-      <a href="./">&larr; A Fix for Softmax and Cross-Entropy</a>
-    </nav>
 
-    <!-- Top Controls Bar -->
-    <div class="controls-bar">
-      <!-- Row 1: Presets + Precision dtypes -->
+    <header class="demo-header">
+      <nav class="demo-back">
+        <a href="./">&larr; A Fix for Softmax and Cross-Entropy</a>
+      </nav>
+    </header>
+
+    <!-- Top control bar -->
+    <div class="controls-deck">
+      <!-- Row 1: Presets, Precision dtypes, Frozen Betas -->
       <div class="controls-row">
-        <div class="ctrl-group">
-          <span class="ctrl-label">Preset:</span>
-          <div class="seg-group">
-            <button data-preset="wd" class="seg-btn preset-btn">Lots of Weight Decay &amp; Noise-Free Labels</button>
-            <button data-preset="noisy" class="seg-btn preset-btn">No Weight Decay &amp; Noisy Labels</button>
+        <div class="controls-row-left">
+          <div class="ctrl-group">
+            <span class="group-label">Preset:</span>
+            <div class="seg-group">
+              <button data-preset="wd" class="seg-btn preset-btn">Lots of Weight Decay &amp; Noise-Free Labels</button>
+              <button data-preset="noisy" class="seg-btn preset-btn">No Weight Decay &amp; Noisy Labels</button>
+            </div>
           </div>
-        </div>
-        <div class="ctrl-group sep">
-          <span class="ctrl-label">Precision:</span>
-          <div class="seg-group">
-            <button data-p="8" class="seg-btn mono dtype-btn">bf16</button>
-            <button data-p="24" class="seg-btn mono dtype-btn">fp32</button>
-            <button data-p="52" class="seg-btn mono dtype-btn">fp64</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Row 2: Sliders + Frozen Betas -->
-      <div class="controls-row with-divider">
-        <div class="sliders-wrap">
-          <div class="ctrl-group" title="Cross-entropy loss magnitude on a non-linear log10 scale (0, then 0.1 to 10)">
-            <label for="ceSlider" class="ctrl-label">CE Mult:</label>
-            <input id="ceSlider" type="range" min="-1.1" max="1.0" step="0.05" value="0.0" />
-            <span id="ceLabel" class="val-readout val-w-sm"></span>
-          </div>
-          <div class="ctrl-group sep" title="Decoupled weight decay λ on a non-linear log10 scale (0, then 0.1 to 10)">
-            <label for="wdSlider" class="ctrl-label">Weight decay:</label>
-            <input id="wdSlider" type="range" min="-1.1" max="1.0" step="0.05" value="0.0" />
-            <span id="wdLabel" class="val-readout val-w-sm"></span>
-          </div>
-          <div class="ctrl-group sep" title="Adam denominator epsilon ε = 10^-d">
-            <label for="epsSlider" class="ctrl-label">Adam ε:</label>
-            <input id="epsSlider" type="range" min="-30" max="-1" step="1" value="-16" />
-            <span id="epsLabel" class="val-readout val-w-md"></span>
-          </div>
-          <div class="ctrl-group sep" title="Label noise probability on a log10 scale (0, then 0.0001 to 0.1)">
-            <label for="outlierSlider" class="ctrl-label">Label Noise:</label>
-            <input id="outlierSlider" type="range" min="-4.1" max="-1.0" step="0.05" value="-4.1" />
-            <span id="outlierLabel" class="val-readout val-w-lg"></span>
+          <span class="deck-dot" aria-hidden="true"></span>
+          <div class="ctrl-group">
+            <span class="group-label">Precision:</span>
+            <div class="seg-group">
+              <button data-p="8" class="seg-btn mono dtype-btn">bf16</button>
+              <button data-p="24" class="seg-btn mono dtype-btn">fp32</button>
+              <button data-p="52" class="seg-btn mono dtype-btn">fp64</button>
+            </div>
           </div>
         </div>
         <div class="frozen-betas">
@@ -341,26 +456,50 @@
           <span>β₂ = 0.9</span>
         </div>
       </div>
+
+      <!-- Row 2: 4 Hairline Slider Capsules -->
+      <div class="sliders-grid">
+        <div class="slider-capsule" title="Cross-entropy loss magnitude on a non-linear log10 scale (0, then 0.1 to 10)">
+          <label for="ceSlider" class="slider-lbl">CE Mult:</label>
+          <input id="ceSlider" type="range" min="-1.1" max="1.0" step="0.05" value="0.0" />
+          <span id="ceLabel" class="val-readout val-w-sm"></span>
+        </div>
+        <div class="slider-capsule" title="Decoupled weight decay λ on a non-linear log10 scale (0, then 0.1 to 10)">
+          <label for="wdSlider" class="slider-lbl">Weight decay:</label>
+          <input id="wdSlider" type="range" min="-1.1" max="1.0" step="0.05" value="0.0" />
+          <span id="wdLabel" class="val-readout val-w-sm"></span>
+        </div>
+        <div class="slider-capsule" title="Adam denominator epsilon ε = 10^-d">
+          <label for="epsSlider" class="slider-lbl">Adam ε:</label>
+          <input id="epsSlider" type="range" min="-30" max="-1" step="1" value="-16" />
+          <span id="epsLabel" class="val-readout val-w-md"></span>
+        </div>
+        <div class="slider-capsule" title="Label noise probability on a log10 scale (0, then 0.0001 to 0.1)">
+          <label for="outlierSlider" class="slider-lbl">Label Noise:</label>
+          <input id="outlierSlider" type="range" min="-4.1" max="-1.0" step="0.05" value="-4.1" />
+          <span id="outlierLabel" class="val-readout val-w-lg"></span>
+        </div>
+      </div>
     </div>
 
-    <!-- Main 2-Column Content -->
+    <!-- Main 2-Column Workspace -->
     <div class="plots-grid">
-      <div class="panel-box">
+      <div class="panel-map">
         <div id="mapWrap" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
           <canvas id="mapCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
         </div>
       </div>
-      <div class="panel-box strip-panel">
+      <div class="panel-strip">
         <div id="stripWrap" style="position: relative; width: 100%; flex: 1 1 auto; min-height: 360px;">
           <canvas id="stripCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Bar: Refresh Rate Control & Night Mode Toggle -->
+    <!-- Bottom Utility Row -->
     <div class="footer-bar">
       <div class="ctrl-group">
-        <span class="ctrl-label">Refresh Rate:</span>
+        <span class="group-label">Refresh Rate:</span>
         <div class="seg-group">
           <button data-fps="0" class="seg-btn mono fps-btn">Pause</button>
           <button data-fps="5" class="seg-btn mono fps-btn">5Hz</button>
@@ -370,9 +509,7 @@
           <button data-fps="120" class="seg-btn mono fps-btn">120Hz</button>
         </div>
       </div>
-      <div>
-        <button id="themeToggleBtn" type="button" class="theme-btn"></button>
-      </div>
+      <span class="footer-hint">Click the loss landscape to reposition both optimizers.</span>
     </div>
   </main>
 
@@ -381,7 +518,7 @@
     // URL overrides (optional): ?b1=0.3&b2=0.96&lr=0.018&wd=0.24
     //                           &eps=44&p=8&linkeps=1&bitscale=8.5&spf=1&fps=35
     //                           &preset=eq_bf16_active|eq_fp32_active|eq_bf16_damped|eq_fp32_damped
-    //                           &theme=light|dark&warmup=0&x=-0.295&y=-0.177
+    //                           &warmup=0&x=-0.295&y=-0.177
     // =====================================================================
     const URL_PARAMS = new URLSearchParams(window.location.search);
     function numParam(name, fallback) {
@@ -396,43 +533,6 @@
     // ?pills=0 hides the bf16 / fp32 / fp64 contour labels.
     const SHOW_DTYPE_PILLS = URL_PARAMS.get('pills') !== '0';
     const MAP_REF_PX = numParam('mapref', 0);
-    const FORCED_THEME = URL_PARAMS.get('theme');
-    let userTheme = (FORCED_THEME === 'light' || FORCED_THEME === 'dark') ? FORCED_THEME : 'light';
-
-    function isDark() {
-      if (userTheme === 'light') return false;
-      if (userTheme === 'dark') return true;
-      if (document.documentElement.classList.contains('light')) return false;
-      if (document.documentElement.classList.contains('dark')) return true;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-
-    // Standalone & interactive theme variables.
-    function ensureStandaloneTheme() {
-      const dark = isDark();
-      document.documentElement.classList.toggle('dark', dark);
-      document.documentElement.classList.toggle('light', !dark);
-      const vars = dark ? {
-        '--background': '#0b0f19',
-        '--foreground': '#f8fafc',
-        '--card': '#111827',
-        '--card-foreground': '#f8fafc',
-        '--muted': '#1e293b',
-        '--muted-foreground': '#94a3b8',
-        '--border': '#1f2937'
-      } : {
-        '--background': '#ffffff',
-        '--foreground': '#000000',
-        '--card': '#ffffff',
-        '--card-foreground': '#000000',
-        '--muted': '#f7f7f5',
-        '--muted-foreground': '#555555',
-        '--border': '#e4e4e0'
-      };
-      Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
-      document.body.style.backgroundColor = vars['--background'];
-    }
-    ensureStandaloneTheme();
 
     const mapWrap = document.getElementById('mapWrap');
     const stripWrap = document.getElementById('stripWrap');
@@ -455,7 +555,6 @@
     const FONT_MONO = '"Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
     const COL_FIX = '#3B82F6';  // Blue: Our Fixed Cross-Entropy
     const COL_STD = '#EF4444';  // Red: Standard Cross-Entropy
-    const COL_DEAD = '#FACC15'; // Yellow: dead zone & slingshot
 
     const SUP_DIGITS = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
     function fmtPow2(expInt) {
@@ -769,8 +868,8 @@
     // Offscreen canvas cache for the static background heatmap.
     let bgCacheCanvas = null;
     let bgCacheKey = '';
-    function getStaticBackground(W, H, dpr, dark) {
-      const key = `${Math.round(W * dpr)}x${Math.round(H * dpr)}_${dark ? 'd' : 'l'}`;
+    function getStaticBackground(W, H, dpr) {
+      const key = `${Math.round(W * dpr)}x${Math.round(H * dpr)}`;
       if (bgCacheCanvas && bgCacheKey === key) return bgCacheCanvas;
       bgCacheCanvas = document.createElement('canvas');
       bgCacheCanvas.width = Math.round(W * dpr);
@@ -799,17 +898,10 @@
           const log2L = Math.log2(Math.max(Math.pow(2.0, -33), loss));
           const norm = Math.max(0.0, Math.min(1.0, (log2L + 26.0) / 30.0));
           const i = 4 * (r * cols + c);
-          if (dark) {
-            const v = Math.round(12 + 22 * norm);
-            img.data[i] = v;
-            img.data[i + 1] = v + 5;
-            img.data[i + 2] = v + 14;
-          } else {
-            const v = Math.round(252 - 22 * norm);
-            img.data[i] = v - 4;
-            img.data[i + 1] = v;
-            img.data[i + 2] = v + 4;
-          }
+          const v = Math.round(252 - 22 * norm);
+          img.data[i] = v - 4;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v + 4;
           img.data[i + 3] = 255;
         }
       }
@@ -1001,23 +1093,21 @@
           Math.abs(weightDecay - cfg.wd) < 1e-4 &&
           Math.abs(outlierProb - cfg.outlier) < 1e-5 &&
           Math.abs(ceWeight - cfg.ce) < 1e-4;
-        btn.classList.toggle('is-active-amber', !!active);
+        btn.classList.toggle('is-active', !!active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
       document.querySelectorAll('.dtype-btn').forEach(btn => {
         const active = Number(btn.dataset.p) === pBits;
-        btn.classList.toggle('is-active-amber', active);
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
       document.querySelectorAll('.fps-btn').forEach(btn => {
         const active = Number(btn.dataset.fps) === targetFps;
-        btn.classList.toggle('is-active-blue', active);
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-
-      const themeBtn = document.getElementById('themeToggleBtn');
-      if (themeBtn) {
-        themeBtn.textContent = isDark() ? 'Night Mode: On' : 'Night Mode: Off';
-      }
     }
 
     document.querySelectorAll('.preset-btn').forEach(btn => {
@@ -1052,13 +1142,6 @@
         updateControlsUI();
       });
     });
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      userTheme = isDark() ? 'light' : 'dark';
-      ensureStandaloneTheme();
-      updateControlsUI();
-      drawMap();
-      drawStrip();
-    });
 
     const INIT_PRESET = URL_PARAMS.get('preset');
     if (INIT_PRESET && PRESETS[INIT_PRESET]) {
@@ -1079,14 +1162,8 @@
     // =====================================================================
     // Drawing: 2D loss surface
     // =====================================================================
-    function slingBarFill(intensity, dark) {
+    function slingBarFill(intensity) {
       const s = clamp(intensity, 0.0, 1.0);
-      if (dark) {
-        const g = Math.round(165 + 55 * s);
-        const b = Math.round(8 + 28 * s);
-        const a = (0.14 + 0.84 * s).toFixed(3);
-        return `rgba(250, ${g}, ${b}, ${a})`;
-      }
       const r = Math.round(217 + 33 * s);
       const g = Math.round(135 + 69 * s);
       const b = Math.round(6 + 15 * s);
@@ -1132,20 +1209,20 @@
       ctx.restore();
     }
 
-    function drawContourPill(ctx, text, x, y, isHighlight, dark) {
+    function drawContourPill(ctx, text, x, y, isHighlight) {
       ctx.save();
       ctx.font = (isHighlight ? '700 ' : '600 ') + '10px ' + FONT_MONO;
       const tw = ctx.measureText(text).width;
       const pw = tw + 8;
       const ph = 14;
-      ctx.fillStyle = isHighlight ? (dark ? '#1e1b08' : '#fef3c7') : (dark ? '#0b0f19' : '#ffffff');
-      ctx.strokeStyle = isHighlight ? (dark ? COL_DEAD : '#d97706') : (dark ? '#475569' : '#94a3b8');
-      ctx.lineWidth = isHighlight ? (dark ? 1.6 : 2.0) : 1.0;
+      ctx.fillStyle = isHighlight ? '#fef3c7' : '#ffffff';
+      ctx.strokeStyle = isHighlight ? '#d97706' : '#94a3b8';
+      ctx.lineWidth = isHighlight ? 2.0 : 1.0;
       ctx.beginPath();
       ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 3.5);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = isHighlight ? (dark ? '#fde047' : '#92400e') : (dark ? '#94a3b8' : '#475569');
+      ctx.fillStyle = isHighlight ? '#92400e' : '#475569';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(text, x, y + 0.5);
@@ -1179,7 +1256,7 @@
       return currentDeadZone(nextK).pts;
     }
 
-    function drawInPlotLegend(ctx, W, H, dark) {
+    function drawInPlotLegend(ctx, W, H) {
       const items = [
         { label: 'Standard CE', kind: 'std' },
         { label: 'Our Fixed CE', kind: 'fix' },
@@ -1193,8 +1270,8 @@
       const x0 = 10;
       const y0 = H - boxH - 10;
 
-      ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.82)' : 'rgba(248, 250, 252, 0.88)';
-      ctx.strokeStyle = dark ? 'rgba(51, 65, 85, 0.65)' : 'rgba(203, 213, 225, 0.85)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = 'rgba(203, 213, 225, 0.95)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(x0, y0, boxW, boxH, 6);
@@ -1216,15 +1293,15 @@
           ctx.arc(cx, cy, 4.2, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = dark ? 'rgba(250, 204, 21, 0.30)' : 'rgba(250, 204, 21, 0.38)';
-          ctx.strokeStyle = dark ? 'rgba(250, 204, 21, 0.75)' : 'rgba(202, 138, 4, 0.75)';
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.38)';
+          ctx.strokeStyle = 'rgba(202, 138, 4, 0.75)';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.roundRect(cx - 4.5, cy - 4.5, 9, 9, 2);
           ctx.fill();
           ctx.stroke();
         }
-        ctx.fillStyle = dark ? '#e2e8f0' : '#1e293b';
+        ctx.fillStyle = '#1e293b';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillText(it.label, x0 + 25, cy + 0.5);
@@ -1249,16 +1326,15 @@
       ctx.scale(dpr * ui, dpr * ui);
 
       const W = rect.width / ui, H = rect.height / ui;
-      const dark = isDark();
       const { scale, ox, oy } = mapTransform(W, H);
       const showNoisy = outlierVisTimer > 0;
       const dz = currentDeadZone(pBits);
 
       ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(getStaticBackground(W, H, dpr * ui, dark), 0, 0, W, H);
+      ctx.drawImage(getStaticBackground(W, H, dpr * ui), 0, 0, W, H);
 
-      const CONTOUR_STROKE = dark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.14)';
-      const LABEL_TEXT_COLOR = dark ? '#94a3b8' : '#475569';
+      const CONTOUR_STROKE = 'rgba(71, 85, 105, 0.14)';
+      const LABEL_TEXT_COLOR = '#475569';
       if (ceWeight > 0.0) {
         getActiveCeContourKs().forEach(k => {
           const pts = CONTOUR_BANK.get(k);
@@ -1299,9 +1375,9 @@
       if (ceWeight > 0.0) {
         const dzPts = showNoisy ? nextInnerDeadZonePoly(pBits) : dz.pts;
         tracePoly(ctx, dzPts, ox, oy, scale);
-        ctx.fillStyle = dark ? 'rgba(250, 204, 21, 0.11)' : 'rgba(250, 204, 21, 0.15)';
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.15)';
         ctx.fill();
-        ctx.strokeStyle = dark ? 'rgba(250, 204, 21, 0.36)' : 'rgba(202, 138, 4, 0.36)';
+        ctx.strokeStyle = 'rgba(202, 138, 4, 0.36)';
         ctx.lineWidth = 1.3;
         ctx.stroke();
 
@@ -1313,7 +1389,7 @@
             const isDead = c.k === pBits;
             const px = ox + c.labelX * scale + c.sideOffsetPx * ca;
             const py = oy + c.labelY * scale + c.sideOffsetPx * sa;
-            drawContourPill(ctx, c.text, px, py, isDead, dark);
+            drawContourPill(ctx, c.text, px, py, isDead);
           });
       }
 
@@ -1340,7 +1416,7 @@
       ctx.fillText('Entropy', ox, oy + 29.0);
       ctx.restore();
 
-      const arrowColor = dark ? '#FACC15' : '#EAB308';
+      const arrowColor = '#EAB308';
       for (let i = explosions.length - 1; i >= 0; i--) {
         const ex = explosions[i];
         const s = slingshotIntensity(ex.peakLog2U);
@@ -1365,16 +1441,21 @@
       if (SHOW_MAP_TITLE) {
         const mapTitle = 'Loss Landscape';
         ctx.font = '700 11.5px ' + FONT_SANS;
-        const titleW = ctx.measureText(mapTitle).width + 12;
-        ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.78)' : 'rgba(248, 250, 252, 0.85)';
-        ctx.fillRect(8, 8, titleW, 18);
-        ctx.fillStyle = dark ? '#e2e8f0' : '#1e293b';
+        const titleW = ctx.measureText(mapTitle).width + 14;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.92)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(8, 8, titleW, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(mapTitle, 14, 17);
+        ctx.fillText(mapTitle, 15, 18.5);
       }
 
-      if (SHOW_LEGEND) drawInPlotLegend(ctx, W, H, dark);
+      if (SHOW_LEGEND) drawInPlotLegend(ctx, W, H);
 
       ctx.restore();
     }
@@ -1415,17 +1496,16 @@
       ctx.scale(dpr, dpr);
 
       const W = rect.width, H = rect.height;
-      const dark = isDark();
       ctx.clearRect(0, 0, W, H);
 
-      const padL = 52, padR = 10, padT = 4, padB = 4;
+      const padL = 52, padR = 1, padT = 1, padB = 1;
       const gap = 10;
       const nTracks = 4;
       const trackH = (H - padT - padB - gap * (nTracks - 1)) / nTracks;
       const plotW = W - padL - padR;
       const colW = plotW / MAX_H;
-      const solidYellow = dark ? '#FACC15' : '#EAB308';
-      const firstMomentColor = dark ? '#FFFFFF' : '#0F172A';
+      const solidYellow = '#EAB308';
+      const firstMomentColor = '#0F172A';
 
       const tracks = [
         {
@@ -1440,11 +1520,11 @@
           kind: 'bars', fixArr: hist.gFix, stdArr: hist.gStd
         },
         {
-          title: `Adam Moments: ${dark ? 'white' : 'black'} = 1st, red = 2nd`,
+          title: 'Adam Moments: black = 1st, red = 2nd',
           yMin: -56, yMax: 8, ticks: [0, -16, -32, -48],
           kind: 'moment_delta',
           refExp: -epsExp * Math.LOG2E * Math.LN10,
-          refColor: dark ? 'rgba(148, 163, 184, 0.35)' : 'rgba(100, 116, 139, 0.35)'
+          refColor: 'rgba(100, 116, 139, 0.35)'
         },
         {
           title: 'Adam Update Norm',
@@ -1458,8 +1538,8 @@
         const bot = top + trackH;
         const floorY = bot - 5;
 
-        ctx.fillStyle = dark ? 'rgba(30, 41, 59, 0.42)' : 'rgba(241, 245, 249, 0.78)';
-        ctx.strokeStyle = dark ? '#1f2937' : '#e2e8f0';
+        ctx.fillStyle = '#fafaf7';
+        ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.roundRect(padL, top, plotW, trackH, 6);
@@ -1478,13 +1558,13 @@
         tr.ticks.forEach(tk => {
           if (tk < tr.yMin || tk > tr.yMax) return;
           const py = mapY(tk);
-          ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.13)';
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.13)';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(padL, py);
           ctx.lineTo(padL + plotW, py);
           ctx.stroke();
-          ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+          ctx.fillStyle = '#64748b';
           let lbl = fmtPow2(tk);
           if (tr.kind === 'step_bars' && tk === 0) lbl = '2⁰(1×)';
           ctx.fillText(lbl, padL - 5, py);
@@ -1515,23 +1595,23 @@
             const yNumStd = mapY(hist.m1Std[i]);
             const yDenStd = mapY(hist.denomStd[i]);
             if (sBoom > 0.01) {
-              ctx.fillStyle = slingBarFill(sBoom, dark);
+              ctx.fillStyle = slingBarFill(sBoom);
               ctx.fillRect(xL, Math.min(yNumStd, yDenStd), barW,
                 Math.max(2.0, Math.abs(yDenStd - yNumStd)));
             }
             drawDashTopper(ctx, xL, colW, yDenStd, COL_STD, false, 2.4);
             drawDashTopper(ctx, xL, colW, yNumStd, firstMomentColor, true, 2.3, 0.25);
             drawDashTopper(ctx, xL, colW, yDenFix,
-              dark ? 'rgba(147, 197, 253, 0.75)' : 'rgba(59, 130, 246, 0.55)', true, 1.8, 0.25);
+              'rgba(59, 130, 246, 0.55)', true, 1.8, 0.25);
             drawDashTopper(ctx, xL, colW, yNumFix, COL_FIX, true, 2.4, 0.0);
           } else if (tr.kind === 'step_bars') {
             const yFix = mapY(tr.fixArr[i]);
             const yStd = mapY(tr.stdArr[i]);
             if (sBoom > 0.01) {
-              ctx.fillStyle = slingBarFill(sBoom, dark);
+              ctx.fillStyle = slingBarFill(sBoom);
               ctx.fillRect(xL, yStd, barW, Math.max(2.0, floorY - yStd));
             } else if (tr.stdArr[i] > tr.yMin + 0.5) {
-              ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.14)' : 'rgba(220, 38, 38, 0.11)';
+              ctx.fillStyle = 'rgba(220, 38, 38, 0.11)';
               ctx.fillRect(xL, yStd, barW, Math.max(0, floorY - yStd));
             }
             drawDashTopper(ctx, xL, colW, yStd, COL_STD, false, 2.4);
@@ -1540,7 +1620,7 @@
             const yFix = mapY(tr.fixArr[i]);
             const yStd = mapY(tr.stdArr[i]);
             if (tr.stdArr[i] > tr.yMin + 0.5) {
-              ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.15)' : 'rgba(220, 38, 38, 0.12)';
+              ctx.fillStyle = 'rgba(220, 38, 38, 0.12)';
               ctx.fillRect(xL, yStd, barW, Math.max(0, floorY - yStd));
             }
             drawDashTopper(ctx, xL, colW, yStd, COL_STD, false, 2.4);
@@ -1549,13 +1629,18 @@
         }
 
         ctx.font = '700 11.5px ' + FONT_SANS;
-        const titleW = ctx.measureText(tr.title).width + 10;
-        ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.78)' : 'rgba(248, 250, 252, 0.85)';
-        ctx.fillRect(padL + 4, top + 2, titleW, 14);
-        ctx.fillStyle = dark ? '#e2e8f0' : '#1e293b';
+        const titleW = ctx.measureText(tr.title).width + 12;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.95)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(padL + 5, top + 4, titleW, 17, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
         ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.fillText(tr.title, padL + 7, top + 3.5);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tr.title, padL + 11, top + 12.8);
       });
 
       ctx.restore();
