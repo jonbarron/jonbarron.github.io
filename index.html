@@ -1,1835 +1,712 @@
-<!DOCTYPE HTML>
-
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
-<meta content="codeva-PC6U2WsdeM" name="baidu-site-verification"/>
-<meta content="C7C49ECBD368AEB9585640E7E12BA220" name="msvalidate.01"/>
-<title>夏靖远</title>
-<meta content="Jingyuan Xia" name="author"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link href="images/favicon/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-
-
-
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet"/><style>
-:root {
-    --accent: #f49300;
-    --accent-2: #fba524;
-    --accent-deep: #8a5c00;
-    --accent-soft: rgba(251, 165, 36, 0.10);
-    --ink: #242424;
-    --muted: #626262;
-    --soft-muted: #8f8f8f;
-    --line: rgba(28, 28, 28, 0.12);
-    --line-soft: rgba(28, 28, 28, 0.075);
-    --paper: #ffffff;
-    --page: #fffdf8;
-    --warm: #fff8e9;
-    --shadow: 0 8px 28px rgba(50, 42, 30, 0.07);
-    --shadow-hover: 0 14px 34px rgba(50, 42, 30, 0.11);
-    --radius: 12px;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    margin: 0;
-    padding: 0 0 42px;
-    color: var(--ink);
-    background:
-        radial-gradient(circle at 14% 0%, rgba(251,165,36,0.07), transparent 24rem),
-        linear-gradient(180deg, #fffefb 0%, var(--page) 100%);
-    font-family: 'Lato', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-    font-size: 16px;
-    line-height: 1.78;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
-
-::selection { background: rgba(251,165,36,0.22); }
-a {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 700;
-    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
-}
-a:hover, a:focus-visible { color: var(--accent-deep); }
-a:focus-visible { outline: 2px solid rgba(244,147,0,.35); outline-offset: 3px; border-radius: 3px; }
-
-.main-container {
-    width: min(100% - 36px, 1040px);
-    margin: 0 auto;
-    padding: 28px 0 0;
-}
-
-.page-section { scroll-margin-top: 34px; }
-
-/* --- Reference-template style side navigation --- */
-.section-drip-nav {
-    position: fixed;
-    z-index: 80;
-    top: 50%;
-    left: calc(50% + 545px);
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 17px;
-    padding: 6px 0;
-}
-.section-drip-nav::before {
-    content: '';
-    position: absolute;
-    top: 14px;
-    bottom: 14px;
-    left: 11px;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, #d8d8d8 12%, #d8d8d8 88%, transparent);
-}
-.section-drip-nav a {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-    color: #555;
-    font-weight: 400;
-}
-.section-drip-nav a::before {
-    content: '';
-    width: 11px;
-    height: 15px;
-    margin: 0 12px 0 6px;
-    border: 1px solid #d4d4d4;
-    border-radius: 999px 999px 999px 2px;
-    background: #fffdf7;
-    box-shadow: 0 1px 4px rgba(0,0,0,.06);
-    transform: rotate(-45deg);
-    transition: .18s ease;
-}
-.section-drip-nav span {
-    padding: 3px 8px;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    background: rgba(255,255,255,.74);
-    color: #555;
-    font-size: 12px;
-    white-space: nowrap;
-    opacity: .72;
-    transition: .18s ease;
-}
-.section-drip-nav a:hover::before,
-.section-drip-nav a.active::before {
-    border-color: var(--accent-2);
-    background: #fff4d7;
-    transform: rotate(-45deg) scale(1.12);
-}
-.section-drip-nav a:hover span,
-.section-drip-nav a.active span {
-    opacity: 1;
-    color: #222;
-    border-color: #e7e7e7;
-    background: rgba(255,255,255,.96);
-}
-
-.mobile-section-nav { display: none; }
-
-/* --- Hero / profile --- */
-.hero-section {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    gap: 68px;
-    padding: 30px 26px 42px;
-    margin: 0 0 18px;
-    border-bottom: 1px solid var(--line-soft);
-}
-.hero-photo { flex: 0 0 auto; }
-.hero-photo img {
-    display: block;
-    width: 220px;
-    height: 286px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid rgba(0,0,0,.08);
-    box-shadow: 0 12px 30px rgba(0,0,0,.10);
-    background: #f3f3f3;
-}
-.hero-info {
-    min-width: 0;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-}
-.hero-name {
-    margin: 0 0 15px;
-    color: #161616;
-    font-size: clamp(36px, 4.4vw, 48px);
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: .06em;
-}
-.hero-subtitle {
-    margin-bottom: 24px;
-    color: #555;
-    font-size: 18px;
-    line-height: 1.7;
-}
-.hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 9px 22px;
-    font-size: 14.5px;
-}
-.hero-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--accent);
-    font-weight: 700;
-}
-.hero-links a:hover { color: var(--accent-deep); }
-.hero-links svg { width: 15px; height: 15px; flex: 0 0 auto; }
-
-/* --- Shared section treatment --- */
-h2 {
-    position: relative;
-    display: inline-block;
-    margin: 0 0 26px;
-    padding: 0 0 7px;
-    color: #202020;
-    font-size: 28px;
-    line-height: 1.25;
-    font-weight: 700;
-    letter-spacing: .02em;
-}
-h2::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--accent-2), #f3d008);
-}
-
-.about-section,
-#photo-wall-section,
-#news-section,
-#publications-section {
-    margin-top: 22px;
-    padding: 32px 34px;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius);
-    background: rgba(255,255,255,.82);
-    box-shadow: var(--shadow);
-}
-
-/* --- About --- */
-.about-section { text-align: justify; }
-.about-section p {
-    margin: 0 0 1.05em;
-    color: #3a3a3a;
-    font-size: 16.2px;
-    line-height: 1.92;
-}
-.about-section p:last-child { margin-bottom: 0; }
-.about-section .about-lead {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px dashed rgba(0,0,0,.11);
-}
-.about-section .about-lead:first-of-type {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-}
-.about-section .about-lead > strong:first-child {
-    color: #222;
-    font-size: 17px;
-}
-.about-section strong { color: #292929; }
-
-/* --- Activity carousel --- */
-#photo-wall-section { display: none; }
-.carousel-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,.1);
-    border-radius: 10px;
-    background: #111;
-    box-shadow: 0 9px 24px rgba(0,0,0,.13);
-    touch-action: pan-y;
-}
-.carousel-slide {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity .55s ease-in-out;
-}
-.carousel-slide.active { z-index: 1; opacity: 1; }
-.carousel-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #111;
-}
-.carousel-btn {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    background: rgba(20,20,20,.48);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background .18s ease, transform .18s ease;
-}
-.carousel-btn:hover { background: rgba(20,20,20,.78); transform: translateY(-50%) scale(1.05); }
-.carousel-btn.prev { left: 16px; }
-.carousel-btn.next { right: 16px; }
-
-/* --- News timeline --- */
-.news-list {
-    position: relative;
-    margin-top: 2px;
-    padding-left: 0;
-}
-.news-list::before {
-    content: '';
-    position: absolute;
-    left: 4px;
-    top: 16px;
-    bottom: 16px;
-    width: 2px;
-    border-radius: 2px;
-    background: linear-gradient(to bottom, #f3d008, var(--accent-2));
-    opacity: .34;
-}
-.news-item {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 9px 12px 9px 0;
-    border-radius: 9px;
-    transition: background .18s ease, transform .18s ease;
-}
-.news-item:hover {
-    background: rgba(251,165,36,.055);
-    transform: translateX(3px);
-}
-.news-dot {
-    position: relative;
-    z-index: 1;
-    flex: 0 0 auto;
-    width: 10px;
-    height: 10px;
-    margin-top: 9px;
-    border-radius: 50%;
-    background: #f3d008;
-    box-shadow: 0 0 0 3px rgba(243,208,8,.17);
-}
-.news-body { min-width: 0; flex: 1; }
-.news-body p {
-    margin: 0;
-    color: #3d3d3d;
-    font-size: 15.5px;
-    line-height: 1.66;
-}
-.news-body p > strong:first-child {
-    display: inline-block;
-    margin-right: 4px;
-    padding: 1px 7px 2px;
-    border: 1px solid rgba(138,92,0,.38);
-    border-radius: 4px;
-    background: linear-gradient(135deg, rgba(251,165,36,.10), rgba(243,208,8,.07));
-    color: #3b3325;
-    font-size: 12.5px;
-    line-height: 1.4;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-/* --- Publications --- */
-#publications-section { padding-bottom: 18px; }
-.publication-row {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin: 0 0 18px;
-    padding: 20px;
-    border: 1px solid rgba(0,0,0,.115);
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,.035);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-.publication-row:hover {
-    transform: translateY(-2px);
-    border-color: rgba(251,165,36,.45);
-    box-shadow: var(--shadow-hover);
-}
-.publication-row:last-child { margin-bottom: 0; }
-.publication-image {
-    position: relative;
-    flex: 0 0 38%;
-    max-width: 350px;
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,.08);
-    border-radius: 8px;
-    background: #f5f5f5;
-    cursor: zoom-in;
-}
-.publication-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 7px;
-    transition: transform .25s ease;
-}
-.publication-image:hover img { transform: scale(1.025); }
-.view-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,.54);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    opacity: 0;
-    transition: opacity .18s ease;
-    pointer-events: none;
-}
-.publication-image:hover .view-overlay { opacity: 1; }
-.publication-text {
-    min-width: 0;
-    flex: 1;
-    color: #3a3a3a;
-    font-size: 14.6px;
-    line-height: 1.72;
-    text-align: left;
-}
-.papertitle {
-    display: block;
-    margin: 0 0 7px;
-    color: #222;
-    font-size: 16.4px;
-    line-height: 1.42;
-    font-weight: 700;
-}
-.papertitle.compact-title { margin-bottom: 1px; }
-.publication-text em { color: #454545; }
-.publication-text > a {
-    display: inline-block;
-    margin-top: 4px;
-    padding: 0 1px;
-    color: var(--accent);
-    font-size: 13.8px;
-}
-.publication-text > a:hover { color: var(--accent-deep); }
-.publication-text p {
-    margin: 10px 0 0;
-    padding-top: 10px;
-    border-top: 1px dashed rgba(0,0,0,.10);
-    color: #666;
-    font-size: 13.6px;
-    line-height: 1.72;
-    text-align: justify;
-}
-
-/* --- Lightbox --- */
-#lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 32px;
-    background: rgba(0,0,0,.82);
-    backdrop-filter: blur(8px);
-    cursor: zoom-out;
-    opacity: 0;
-    transition: opacity .22s ease;
-}
-#lightbox.active { display: flex; }
-#lightbox img {
-    max-width: min(94vw, 1300px);
-    max-height: 90vh;
-    border-radius: 7px;
-    box-shadow: 0 18px 55px rgba(0,0,0,.42);
-    transform: scale(.94);
-    transition: transform .22s ease;
-}
-
-/* --- Footer and back-to-top --- */
-.footer-note {
-    margin: 34px auto 0;
-    padding: 26px 18px 4px;
-    border-top: 1px solid var(--line-soft);
-    color: #999;
-    text-align: center;
-    font-size: 12.5px;
-}
-.footer-note p { margin: 0; }
-.footer-note a { color: #a66c18; }
-
-#backToTop {
-    position: fixed;
-    right: 26px;
-    bottom: 26px;
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(60,60,60,.76);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(14px);
-    box-shadow: 0 3px 13px rgba(0,0,0,.19);
-    transition: opacity .25s ease, visibility .25s ease, transform .25s ease, background .18s ease;
-}
-#backToTop.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-#backToTop:hover { background: rgba(40,40,40,.92); transform: translateY(-2px); }
-#backToTop svg { width: 20px; height: 20px; }
-
-@media (max-width: 1320px) {
-    .section-drip-nav { display: none; }
-    .mobile-section-nav {
-        position: sticky;
-        z-index: 75;
-        top: 10px;
-        display: flex;
-        justify-content: center;
-        gap: 6px;
-        width: fit-content;
-        max-width: 100%;
-        margin: 0 auto 18px;
-        padding: 6px;
-        border: 1px solid rgba(0,0,0,.09);
-        border-radius: 999px;
-        background: rgba(255,255,255,.87);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 4px 16px rgba(0,0,0,.055);
-    }
-    .mobile-section-nav a {
-        padding: 5px 10px;
-        border-radius: 999px;
-        color: #555;
-        font-size: 12px;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-    .mobile-section-nav a.active,
-    .mobile-section-nav a:hover { background: var(--accent-soft); color: var(--accent-deep); }
-}
-
-@media (max-width: 820px) {
-    body { font-size: 15px; }
-    .main-container { width: min(100% - 24px, 1040px); padding-top: 14px; }
-    .hero-section {
-        flex-direction: column;
-        gap: 24px;
-        padding: 20px 12px 32px;
-        text-align: center;
-    }
-    .hero-info { align-items: center; text-align: center; }
-    .hero-photo img { width: 190px; height: 248px; }
-    .hero-name { font-size: 36px; }
-    .hero-subtitle { font-size: 16px; }
-    .hero-links { justify-content: center; gap: 8px 17px; }
-
-    .about-section,
-    #photo-wall-section,
-    #news-section,
-    #publications-section { padding: 25px 20px; }
-    h2 { margin-bottom: 22px; font-size: 25px; }
-    .about-section p { font-size: 15.4px; line-height: 1.88; text-align: left; }
-
-    .publication-row { flex-direction: column; align-items: stretch; gap: 18px; padding: 16px; }
-    .publication-image { width: 100%; max-width: 480px; margin: 0 auto; flex-basis: auto; }
-    .publication-text { font-size: 14.3px; }
-    .publication-text p { text-align: left; }
-    .carousel-btn { width: 38px; height: 38px; }
-}
-
-@media (max-width: 520px) {
-    .main-container { width: min(100% - 18px, 1040px); }
-    .mobile-section-nav {
-        top: 7px;
-        gap: 2px;
-        width: 100%;
-        overflow-x: auto;
-        justify-content: flex-start;
-        scrollbar-width: none;
-    }
-    .mobile-section-nav::-webkit-scrollbar { display: none; }
-    .mobile-section-nav { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-    .mobile-section-nav a { flex: 0 0 auto; padding: 5px 9px; }
-    .about-section,
-    #photo-wall-section,
-    #news-section,
-    #publications-section { padding: 22px 16px; border-radius: 10px; }
-    .hero-section { margin-bottom: 8px; }
-    .hero-photo img { width: 170px; height: 222px; }
-    .hero-name { font-size: 32px; }
-    .news-item { gap: 12px; }
-    .news-body p { font-size: 14.6px; }
-    .news-body p > strong:first-child { display: inline; padding: 0; border: 0; background: none; color: #7c5b20; font-size: inherit; }
-    #backToTop { right: 16px; bottom: 16px; width: 40px; height: 40px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-}
-</style>
-
-<style>
-/* =========================================================
-   Second-pass visual refinement
-   - Keeps the reference template's warm academic language
-   - Re-centers the hero as one visual unit
-   - Restores a more comfortable reading size
-   - Preserves responsive/mobile behavior
-   ========================================================= */
-
-:root {
-    --section-shadow: 0 5px 20px rgba(50, 42, 30, 0.045);
-    --card-shadow: 0 2px 10px rgba(45, 38, 28, 0.035);
-}
-
-body {
-    font-size: 17px;
-    line-height: 1.82;
-}
-
-.main-container {
-    width: min(100% - 40px, 1080px);
-    padding-top: 34px;
-}
-
-/* Hero: keep the portrait and profile copy visually grouped and centered. */
-.hero-section {
-    width: min(100%, 960px);
-    justify-content: center;
-    gap: clamp(74px, 8vw, 104px);
-    margin: 0 auto 24px;
-    padding: 38px 24px 48px;
-}
-
-.hero-info {
-    flex: 0 1 470px;
-}
-
-.hero-photo img {
-    width: 220px;
-    height: 286px;
-    border-radius: 11px;
-    box-shadow: 0 10px 26px rgba(0,0,0,.09);
-}
-
-.hero-name {
-    margin-bottom: 16px;
-    font-size: clamp(40px, 4.3vw, 50px);
-    letter-spacing: .055em;
-}
-
-.hero-subtitle {
-    margin-bottom: 26px;
-    color: #505050;
-    font-size: 19px;
-    line-height: 1.72;
-}
-
-.hero-links {
-    gap: 10px 24px;
-    font-size: 15.5px;
-}
-
-.hero-links svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* Sections: slightly quieter containers = more "academic homepage", less dashboard. */
-.about-section,
-#photo-wall-section,
-#news-section,
-#publications-section {
-    margin-top: 28px;
-    padding: 36px 38px;
-    border-color: rgba(45, 38, 28, 0.085);
-    border-radius: 11px;
-    background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.90));
-    box-shadow: var(--section-shadow);
-}
-
-h2 {
-    margin-bottom: 28px;
-    padding-bottom: 8px;
-    font-size: 30px;
-    letter-spacing: .015em;
-}
-
-h2::after {
-    height: 3px;
-    opacity: .92;
-}
-
-.about-section p {
-    margin-bottom: 1.12em;
-    color: #383838;
-    font-size: 17.2px;
-    line-height: 1.96;
-}
-
-.about-section .about-lead {
-    margin-top: 22px;
-    padding-top: 20px;
-    border-top-color: rgba(0,0,0,.09);
-}
-
-.about-section .about-lead > strong:first-child {
-    font-size: 18px;
-}
-
-/* Carousel: just a little more breathing room; interaction is unchanged. */
-.carousel-container {
-    border-radius: 11px;
-    box-shadow: 0 8px 22px rgba(0,0,0,.11);
-}
-
-/* News: improve readability without making the timeline visually heavier. */
-.news-item {
-    gap: 16px;
-    padding: 10px 13px 10px 0;
-}
-
-.news-dot {
-    margin-top: 10px;
-}
-
-.news-body { overflow-wrap: anywhere; }
-
-.news-body p {
-    color: #3a3a3a;
-    font-size: 16.2px;
-    line-height: 1.72;
-}
-
-.news-body p > strong:first-child {
-    padding: 2px 8px 3px;
-    font-size: 13px;
-}
-
-/* Publications: preserve the existing card structure, but calm the borders/shadows. */
-#publications-section {
-    padding-bottom: 22px;
-}
-
-.publication-row {
-    gap: 32px;
-    margin-bottom: 20px;
-    padding: 21px 22px;
-    border-color: rgba(42, 35, 25, 0.105);
-    border-radius: 9px;
-    box-shadow: var(--card-shadow);
-}
-
-.publication-row:hover {
-    transform: translateY(-1px);
-    border-color: rgba(251,165,36,.40);
-    box-shadow: 0 9px 24px rgba(50,42,30,.075);
-}
-
-.publication-image {
-    flex-basis: 37%;
-    max-width: 360px;
-    border-radius: 7px;
-}
-
-.publication-text {
-    overflow-wrap: anywhere;
-    font-size: 15.5px;
-    line-height: 1.76;
-}
-
-.papertitle {
-    margin-bottom: 8px;
-    font-size: 17.6px;
-    line-height: 1.45;
-}
-
-.publication-text > a {
-    font-size: 14.5px;
-}
-
-.publication-text p {
-    margin-top: 11px;
-    padding-top: 11px;
-    color: #626262;
-    font-size: 14.6px;
-    line-height: 1.78;
-}
-
-.footer-note {
-    margin-top: 40px;
-    font-size: 13px;
-}
-
-/* Medium desktop / tablet: retain the compact sticky section navigation. */
-@media (max-width: 1320px) {
-    .mobile-section-nav {
-        margin-bottom: 20px;
-    }
-}
-
-/* Tablet and phone: portrait stacks above copy, centered, with touch-friendly spacing. */
-@media (max-width: 820px) {
-    body {
-        font-size: 16px;
-        line-height: 1.78;
-    }
-
-    .main-container {
-        width: min(100% - 26px, 1080px);
-        padding-top: 14px;
-    }
-
-    .hero-section {
-        width: 100%;
-        gap: 23px;
-        margin-bottom: 10px;
-        padding: 20px 12px 32px;
-    }
-
-    .hero-info {
-        flex: 1 1 auto;
-    }
-
-    .hero-photo img {
-        width: 188px;
-        height: 245px;
-    }
-
-    .hero-name {
-        margin-bottom: 12px;
-        font-size: 38px;
-    }
-
-    .hero-subtitle {
-        margin-bottom: 21px;
-        font-size: 17px;
-        line-height: 1.68;
-    }
-
-    .hero-links {
-        justify-content: center;
-        gap: 8px 18px;
-        font-size: 14.5px;
-    }
-
-    .about-section,
-    #photo-wall-section,
-    #news-section,
-    #publications-section {
-        margin-top: 22px;
-        padding: 27px 22px;
-        border-radius: 10px;
-        box-shadow: 0 4px 16px rgba(50,42,30,.035);
-    }
-
-    h2 {
-        margin-bottom: 23px;
-        font-size: 27px;
-    }
-
-    .about-section p {
-        font-size: 16.2px;
-        line-height: 1.90;
-        text-align: left;
-    }
-
-    .about-section .about-lead > strong:first-child {
-        font-size: 16.9px;
-    }
-
-    .news-body p {
-        font-size: 15.4px;
-        line-height: 1.70;
-    }
-
-    .publication-row {
-        gap: 19px;
-        padding: 17px;
-    }
-
-    .publication-text {
-        font-size: 15px;
-        line-height: 1.74;
-    }
-
-    .papertitle {
-        font-size: 17px;
-    }
-
-    .publication-text p {
-        font-size: 14.4px;
-        line-height: 1.74;
-    }
-}
-
-@media (max-width: 520px) {
-    .main-container {
-        width: min(100% - 18px, 1080px);
-    }
-
-    .mobile-section-nav {
-        padding: 5px;
-    }
-
-    .mobile-section-nav a {
-        padding: 5px 9px;
-        font-size: 12px;
-    }
-
-    .hero-section {
-        padding: 16px 10px 28px;
-    }
-
-    .hero-photo img {
-        width: 168px;
-        height: 219px;
-    }
-
-    .hero-name {
-        font-size: 34px;
-    }
-
-    .hero-subtitle {
-        font-size: 16.2px;
-    }
-
-    .hero-links {
-        gap: 8px 15px;
-        font-size: 14px;
-    }
-
-    .about-section,
-    #photo-wall-section,
-    #news-section,
-    #publications-section {
-        padding: 23px 17px;
-    }
-
-    h2 {
-        font-size: 25.5px;
-    }
-
-    .about-section p {
-        font-size: 15.8px;
-        line-height: 1.86;
-    }
-
-    .news-item {
-        gap: 12px;
-    }
-
-    .news-body p {
-        font-size: 15px;
-    }
-
-    .publication-row {
-        padding: 15px;
-        border-radius: 8px;
-    }
-
-    .publication-text {
-        font-size: 14.6px;
-    }
-
-    .papertitle {
-        font-size: 16.5px;
-    }
-
-    .publication-text p {
-        font-size: 14px;
-    }
-}
-</style>
-
-
-<style>
-/* =========================================================
-   Hero/contact refinement — reference-page proportions
-   ========================================================= */
-
-/* Treat the copy + portrait as one centered visual group. */
-.hero-section {
-    width: min(100%, 1040px);
-    justify-content: center;
-    gap: clamp(54px, 6.2vw, 76px);
-    padding: 42px 16px 52px;
-    margin: 0 auto 26px;
-}
-.hero-info {
-    flex: 0 1 690px;
-    max-width: 690px;
-}
-.hero-photo img {
-    width: 230px;
-    height: 300px;
-    border-radius: 11px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.09);
-}
-.hero-name {
-    margin: 0 0 17px;
-    font-size: clamp(46px, 4.45vw, 54px);
-    line-height: 1.08;
-    letter-spacing: .05em;
-}
-.hero-subtitle {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-bottom: 27px;
-    color: #454545;
-    line-height: 1.65;
-}
-.hero-role {
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: .01em;
-}
-.hero-role-sep {
-    padding: 0 .18em;
-    color: #858585;
-    font-weight: 400;
-}
-.hero-affiliation {
-    font-size: 21px;
-    font-weight: 400;
-    color: #4f4f4f;
-}
-
-/* Contacts: larger than before, but still subordinate to identity text. */
-.hero-contact-block {
-    width: min(100%, 660px);
-    margin-top: 0;
-    color: var(--muted);
-}
-.hero-contact-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    min-width: 0;
-}
-.hero-contact-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-    color: var(--accent);
-    font-size: 17.4px;
-    font-weight: 700;
-    line-height: 1.5;
-}
-.hero-contact-link:hover { color: var(--accent-deep); }
-.hero-contact-link svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-}
-.contact-primary {
-    flex: 0 0 auto;
-    white-space: nowrap;
-}
-.contact-secondary {
-    min-width: 0;
-    max-width: 310px;
-    overflow: hidden;
-    color: #9299a1;
-    font-size: 15.2px;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color .18s ease;
-}
-.hero-contact-link:hover .contact-secondary { color: #69717a; }
-.copy-email-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 27px;
-    height: 27px;
-    margin-left: -3px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    background: transparent;
-    color: #a8adb3;
-    cursor: pointer;
-    transition: color .18s ease, background .18s ease, border-color .18s ease;
-}
-.copy-email-btn:hover,
-.copy-email-btn:focus-visible {
-    border-color: rgba(244,147,0,.18);
-    background: rgba(251,165,36,.07);
-    color: var(--accent-deep);
-    outline: none;
-}
-.copy-email-btn svg { width: 14px; height: 14px; }
-.hero-contact-divider {
-    width: min(100%, 625px);
-    height: 1px;
-    margin: 10px 0 11px;
-    background: linear-gradient(90deg, rgba(30,30,30,.13), rgba(30,30,30,.07) 78%, transparent);
-}
-.hero-contact-row-profiles {
-    gap: 7px 8px;
-}
-.profile-name-link { gap: 7px; }
-.contact-slash {
-    margin: 0 2px;
-    color: #b7b7b7;
-    font-size: 15px;
-    line-height: 1;
-}
-
-/* Static academic metrics — self-contained, no API / Shields / Actions dependency.
-   Manual update: only change the numeric text in the two .metric-value spans in the hero HTML. */
-.static-metric-badge {
-    display: inline-flex;
-    align-items: stretch;
-    height: 23px;
-    overflow: hidden;
-    border-radius: 4px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.07);
-    vertical-align: middle;
-    line-height: 1;
-    white-space: nowrap;
-    transition: transform .18s ease, box-shadow .18s ease;
-}
-.static-metric-badge:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 2px 5px rgba(0,0,0,.10);
-}
-.metric-label,
-.metric-value {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 23px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: .005em;
-}
-.metric-label {
-    gap: 4px;
-    padding: 0 7px;
-    border: 1px solid #d6d9dc;
-    border-right: 0;
-    background: linear-gradient(180deg, #fafafa 0%, #f1f2f3 100%);
-    color: #4b5157;
-}
-.metric-label svg {
-    width: 12px;
-    height: 12px;
-    flex: 0 0 auto;
-}
-.scholar-static .metric-label svg { color: #4285f4; }
-.github-static .metric-label svg { color: #24292f; }
-.metric-value {
-    min-width: 38px;
-    padding: 0 7px;
-    border: 1px solid #88b9e6;
-    background: linear-gradient(180deg, #acd7ff 0%, #99ccff 100%);
-    color: #24415e;
-    font-variant-numeric: tabular-nums;
-}
-@media (max-width: 560px) {
-    .static-metric-badge { height: 22px; }
-    .metric-label, .metric-value { height: 22px; font-size: 11px; }
-    .metric-label { padding: 0 6px; }
-    .metric-value { min-width: 36px; padding: 0 6px; }
-}
-
-.copy-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    z-index: 120;
-    transform: translate(-50%, 16px);
-    padding: 8px 13px;
-    border: 1px solid rgba(0,0,0,.08);
-    border-radius: 999px;
-    background: rgba(255,255,255,.94);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    color: #555;
-    font-size: 12.5px;
-    line-height: 1.3;
-    box-shadow: 0 6px 22px rgba(0,0,0,.10);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
-}
-.copy-toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-
-/* Keep publication warm-title treatment from the reference page. */
-.papertitle { color: #aa6d12; }
-.publication-row:hover .papertitle { color: #8e5b11; }
-
-/* Tablet: preserve a two-column hero longer, then stack cleanly. */
-@media (max-width: 900px) and (min-width: 821px) {
-    .hero-section {
-        gap: 42px;
-        padding-left: 8px;
-        padding-right: 8px;
-    }
-    .hero-info { flex-basis: 560px; }
-    .hero-photo img { width: 210px; height: 274px; }
-    .hero-name { font-size: 45px; }
-    .hero-role { font-size: 20px; }
-    .hero-affiliation { font-size: 19px; }
-    .hero-contact-link { font-size: 16px; }
-}
-
-@media (max-width: 820px) {
-    .hero-section {
-        width: min(100%, 650px);
-        flex-direction: column;
-        gap: 25px;
-        padding: 24px 12px 34px;
-        text-align: center;
-    }
-    .hero-info {
-        flex: 0 1 auto;
-        width: min(100%, 600px);
-        max-width: 600px;
-        align-items: center;
-        text-align: center;
-    }
-    .hero-photo img { width: 196px; height: 256px; }
-    .hero-name { font-size: 40px; }
-    .hero-subtitle { align-items: center; margin-bottom: 24px; }
-    .hero-role { font-size: 19px; }
-    .hero-affiliation { font-size: 18px; }
-    .hero-contact-block {
-        width: min(100%, 560px);
-        text-align: left;
-    }
-    .hero-contact-row { justify-content: center; }
-    .hero-contact-divider {
-        width: min(100%, 500px);
-        margin-left: auto;
-        margin-right: auto;
-        background: linear-gradient(90deg, transparent, rgba(30,30,30,.12) 14%, rgba(30,30,30,.12) 86%, transparent);
-    }
-}
-
-@media (max-width: 560px) {
-    .hero-section { padding-top: 20px; }
-    .hero-photo img { width: 176px; height: 230px; }
-    .hero-name { font-size: 35px; }
-    .hero-role { font-size: 17.5px; }
-    .hero-affiliation { font-size: 16.5px; }
-    .hero-contact-row-email {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 28px;
-        width: min(100%, 390px);
-        margin: 0 auto;
-    }
-    .email-contact { min-width: 0; }
-    .contact-secondary {
-        max-width: none;
-        font-size: 13.6px;
-    }
-    .hero-contact-row-profiles {
-        gap: 8px 7px;
-        justify-content: center;
-    }
-    .hero-contact-link { font-size: 14.8px; }
-    .hero-contact-link svg { width: 14.5px; height: 14.5px; }
-    .contact-slash { display: none; }
-}
-
-@media (max-width: 390px) {
-    .hero-contact-row-profiles {
-        display: grid;
-        grid-template-columns: auto auto;
-        column-gap: 6px;
-        row-gap: 9px;
-        justify-content: center;
-        align-items: center;
-    }
-    .hero-contact-row-profiles .profile-name-link:nth-of-type(2) { grid-column: 1; grid-row: 2; }
-    .hero-contact-row-profiles .github-static { grid-column: 2; grid-row: 2; }
-}
-</style>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>夏靖远 Jingyuan Xia｜国防科技大学电子科学学院</title>
+    <meta name="description" content="夏靖远，国防科技大学电子科学学院副教授、博士生导师。研究人工智能、图像恢复、时序信号分析与目标感知。">
+    <meta name="author" content="Jingyuan Xia">
+    <meta name="theme-color" content="#2d5f8c">
+    <meta name="baidu-site-verification" content="codeva-PC6U2WsdeM">
+    <meta name="msvalidate.01" content="C7C49ECBD368AEB9585640E7E12BA220">
+    <link rel="canonical" href="https://www.xiajingyuan.com/">
+    <link rel="icon" href="images/favicon/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="夏靖远 Jingyuan Xia｜国防科技大学电子科学学院">
+    <meta property="og:description" content="夏靖远，国防科技大学电子科学学院副教授、博士生导师。研究人工智能、图像恢复、时序信号分析与目标感知。">
+    <meta property="og:url" content="https://www.xiajingyuan.com/">
+    <meta property="og:image" content="https://www.xiajingyuan.com/images/previews/jingyuan-xia-528.webp">
+    <link rel="stylesheet" href="stylesheet.css">
+    <script defer src="site.js"></script>
 </head>
-<body>
-<nav aria-label="页面章节导航" class="section-drip-nav"><a href="#about-section"><span>个人简介</span></a><a href="#photo-wall-section"><span>团队风采</span></a><a href="#news-section"><span>新闻动态</span></a><a href="#publications-section"><span>代表成果</span></a></nav><div class="main-container"><nav aria-label="页面章节导航" class="mobile-section-nav"><a href="#about-section">个人简介</a><a href="#photo-wall-section">团队风采</a><a href="#news-section">新闻动态</a><a href="#publications-section">代表成果</a></nav>
-<div class="hero-section">
-<div class="hero-photo">
-<img alt="夏靖远" decoding="async" fetchpriority="high" src="images/Xia.jpg"/>
-</div>
-<div class="hero-info">
-<h1 class="hero-name">夏靖远</h1>
-<div class="hero-subtitle">
-<span class="hero-role">副教授 <span class="hero-role-sep">|</span> 博士生导师</span>
-<span class="hero-affiliation">国防科技大学 电子科学学院</span>
-</div>
-<div class="hero-contact-block" aria-label="学术联系方式">
-<div class="hero-contact-row hero-contact-row-email">
-<a class="hero-contact-link email-contact" href="mailto:j.xia10@nudt.edu.cn" title="发送邮件至 j.xia10@nudt.edu.cn">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
-<span class="contact-primary">Email:</span><span class="contact-secondary">j.xia10@nudt.edu.cn</span>
-</a>
-<button class="copy-email-btn" type="button" data-email="j.xia10@nudt.edu.cn" aria-label="复制邮箱地址" title="复制邮箱地址">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-</button>
-</div>
-<div class="hero-contact-divider" aria-hidden="true"></div>
-<div class="hero-contact-row hero-contact-row-profiles">
-<a class="hero-contact-link profile-name-link" href="https://scholar.google.com.hk/citations?user=Pdt-EUAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile">
-<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path></svg>
-<span class="contact-primary">Google Scholar</span>
-</a>
-<!-- 手动更新 Google Scholar 引用数：只需修改下面 metric-value 中的数字 -->
-<span class="static-metric-badge scholar-static" title="Google Scholar citations: 2098 · manually maintained">
-<span class="metric-label">
-<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path></svg>
-<span>citations</span>
-</span><span class="metric-value" id="manual-scholar-citations">2098</span>
-</span>
-<span class="contact-slash" aria-hidden="true">/</span>
-<a class="hero-contact-link profile-name-link" href="https://github.com/XYLGroup" target="_blank" rel="noopener noreferrer" aria-label="XYLGroup GitHub profile">
-<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path></svg>
-<span class="contact-primary">GitHub</span>
-</a>
-<!-- 手动更新 GitHub stars：只需修改下面 metric-value 中的数字 -->
-<span class="static-metric-badge github-static" title="XYLGroup total GitHub stars · manually maintained">
-<span class="metric-label">
-<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path></svg>
-<span>stars</span>
-</span><span class="metric-value" id="manual-github-stars">178</span>
-</span>
-</div>
-</div>
-</div>
-</div>
-<div class="about-section page-section" id="about-section">
-<h2>个人简介</h2>
-<p class="about-lead"><strong>一、 我是谁</strong><br/>
-            我是一名扎根于人工智能与信号处理交叉领域的科研工作者，现任国防科技大学电子科学学院副教授（博导）。我于2020年在伦敦帝国理工学院取得博士学位，本硕皆师从国防科技大学电子科学学院黎湘院士。</p>
-<p class="about-lead"><strong>二、 研究方向与学术追求：在理论与真实物理世界的交汇处“死磕”</strong><br/>
-            我的研究根植于机器学习理论的底层逻辑（特别是统计学习与优化理论）。博士期间，我主攻传统非凸优化理论与神经网络模型的深度结合，建立了一套“学习辅助的灰箱优化”理论体系，致力于在完整保留问题模型的前提下，实现无监督、无预训练的逆问题求解。</p>
-<p>如今，课题组的研究进一步聚焦与延伸，旨在解决智能体与多模态大模型（VLM）在垂直场景中的落地难题。我们的应用主战场包括：<br/>
-            • <strong>底层视觉：</strong>复杂条件下的图像与视频增强、恢复；<br/>
-            • <strong>时序信号分析：</strong>雷达信号、传感器数据等高维时间序列解析；<br/>
-            • <strong>目标检测识别：</strong>复杂物理场景下的高鲁棒性目标感知。</p>
-<p>在学术品味上，我们坚守“理论与工程并重”——既追求具备高度可解释性的理论创新，更注重解决真实物理世界中的复杂信号处理难题。因为我极度享受与学生共探前沿的快感，课题组的科研图景会始终紧贴最新技术浪潮，进行破局与应用创新。</p>
-<p class="about-lead"><strong>三、 人才培养理念：授人以渔，重塑系统性科研思维</strong><br/>
-            我极度排斥学术投机主义与精致利己主义，更享受“从零开始”培养真正热爱科研的学者。比起单纯的知识灌输，我更看重“授人以渔”。你的第一项科研工作，我会亲自给方案、推代码、逐字rewrite论文；但在中后期，我期待你能独立自主地向未知的科技深水区发起冲锋。</p>
-<p>我将“严谨、踏实、讲逻辑、有条理、知辩证”具象化为课题组的方法论基石，并贯穿培养始终：<br/>
-            • <strong>严谨：</strong>对数据和推导心存敬畏，绝不放过任何一个异常的实验结果；<br/>
-            • <strong>踏实：</strong>摒弃浮躁，在代码的泥土与浩瀚的文献中夯实底层基础；<br/>
-            • <strong>讲逻辑：</strong>构建清晰的科研叙事，知其然，更知其所以然；<br/>
-            • <strong>有条理：</strong>在多线任务与海量实验中，保持拆解问题、有条不紊的工程管理能力；<br/>
-            • <strong>知辩证：</strong>以辩证的科学方法论审视每一场失败与突破，打破思维定势。</p>
-<p>我希望你在这里收获的不仅仅是几篇高水平Paper，更是系统性探索未知的底层能力，以及日积跬步、以致千里的成长满足感。</p>
-<p class="about-lead"><strong>四、 个人性格与团队文化：锋芒与温情并存</strong><br/>
-            关于我这个人：嘴碎、性急、嗓门大、好为人师；毒舌、强势、讲原则、爱请吃饭。</p>
-<p>我自己读博时淋过雨，所以绝不会给你泼开水。但在科研标准上，我信奉“金杯共汝饮，学术不相饶”。生活里，我们可以一起开黑、旅游，见天地、见众生、见自己；但在学术上，我对质量与逻辑的把控绝对苛刻。</p>
-<p>关于支撑条件：得益于团队承担的重大科研任务，我们拥有远超基础教学需求的充沛计算资源（高性能GPU集群）、一流的实验环境以及充足的学术交流经费，足以支撑你任何富有想象力的科研尝试。在任务安排上，个人科研课题与项目工作的时间配比严格控制在8:2，我们用完备的软硬件保障，坚定守护你的自由探索空间。</p>
-<p class="about-lead"><strong>五、 写在最后</strong><br/>
-            我不挑剔你的科研基础。只要你是踏实勤奋、自我驱动的坚守者，坚信“功不唐捐、玉汝于成”，我们就是同路人。</p>
-<p>欢迎随时通过邮件与我联系，咨询任何你感兴趣的课题方向或团队招录细节。</p>
-</div>
-<div class="page-section" id="photo-wall-section">
-<h2>团队风采</h2>
-<div class="carousel-container" id="carousel-container">
-</div>
-</div>
-<div class="page-section" id="news-section">
-<h2>新闻动态</h2>
+<body id="top">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="wordmark" href="#top" aria-label="夏靖远个人主页">
+            <span>夏靖远</span><small lang="en">Jingyuan Xia</small>
+        </a>
+        <nav class="site-nav" aria-label="网站导航" data-section-nav>
+            <a href="#about-section" aria-current="location">个人简介</a>
+            <a href="#publications-section">代表工作</a>
+            <a href="#news-section">新闻动态</a>
+            <a href="#photo-wall-section">团队风采</a>
+        </nav>
+    </div>
+</header>
+<main id="main-content" tabindex="-1">
+    <section class="hero" id="about-section" aria-labelledby="home-title">
+        <div class="container hero-grid">
+            <div class="hero-identity">
+                <h1 class="hero-name" id="home-title">夏靖远</h1>
+                <p class="hero-role">副教授 · 博士生导师</p>
+                <p class="hero-affiliation">国防科技大学 · 电子科学学院</p>
+            </div>
+            <div class="hero-detail">
+                <div class="hero-links" aria-label="学术主页与联系方式">
+                    <div class="email-actions">
+                        <a class="hero-contact" href="mailto:j.xia10@nudt.edu.cn">
+                            <svg aria-hidden="true" class="contact-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                            <span>j.xia10@nudt.edu.cn</span>
+                        </a>
+                        <button type="button" aria-label="复制邮箱地址" data-copy-email="j.xia10@nudt.edu.cn" hidden>
+                            <svg aria-hidden="true" class="contact-icon copy-default-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="11" rx="2" width="11" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <svg class="contact-icon copy-success-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                        </button>
+                    </div>
+                    <a href="https://scholar.google.com.hk/citations?user=Pdt-EUAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" class="contact-icon" fill="currentColor" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path></svg>
+                        <span lang="en">Google Scholar</span>
+                        <span class="metric-badge metric-scholar" lang="en">
+                            <span class="metric-label"><svg aria-hidden="true" class="metric-icon" fill="currentColor" focusable="false" height="16" viewBox="0 0 24 24" width="16"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path></svg> citations</span>
+                            <span class="metric-count">2098</span>
+                        </span>
+                    </a>
+                    <a href="https://github.com/XYLGroup" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" class="contact-icon" fill="currentColor" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path></svg>
+                        <span lang="en">GitHub</span>
+                        <span class="metric-badge metric-github" lang="en">
+                            <span class="metric-label"><svg aria-hidden="true" class="metric-icon" fill="currentColor" focusable="false" height="16" viewBox="0 0 24 24" width="16"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path></svg> stars</span>
+                            <span class="metric-count">178</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="hero-description">研究人工智能与信号处理的交叉问题，关注图像与视频恢复、雷达与时序信号分析，以及复杂场景下的目标感知。</p>
+                <p class="copy-status" data-copy-status role="status"></p>
+            </div>
+            <figure class="hero-portrait">
+                <img src="images/previews/jingyuan-xia-288.webp" srcset="images/previews/jingyuan-xia-288.webp 288w, images/previews/jingyuan-xia-528.webp 528w" sizes="(max-width: 640px) 26vw, (max-width: 1222px) 18vw, 220px" width="288" height="384" alt="夏靖远" fetchpriority="high" decoding="async">
+            </figure>
+        </div>
+    </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="news-list"><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年12月：</strong> 祝贺伍宸获批 <strong>国家自然科学基金青年学生基础研究项目（博士研究生）</strong> ！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年12月：</strong> 论文 <strong>Efficient Image Super-Resolution via Governed Residual Updates</strong> 被 <strong>IJCV</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年12月：</strong> 论文 <strong>From Fusion to Governance: Dual-Observation Verified Evolution for Hyperspectral Image Super-Resolution</strong> 被 <strong>AAAI 2027</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年12月：</strong> 论文 <strong>Causality-Relaxed Mamba for Image Restoration</strong> 被 <strong>AAAI 2027</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年12月：</strong> 论文 <strong>LightSPIN: Lightweight HSI-Conditioned Selective PAN Injection for Unsupervised Mosaic/PAN Hyperspectral Super-Resolution</strong> 被 <strong>AAAI 2027</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年11月：</strong> 论文 <strong>Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution</strong> 入选 <strong>ESI热点论文 (Top 0.1%)</strong>！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年10月：</strong> 本科生工作 <strong>U²LCD: Unsupervised Underwater Luminance and Color-Correction Diffusion Model</strong> 被 <strong>PRL</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年10月：</strong> 论文 <strong>Statistical Degradation State Modeling for Mask-free Shadow Removal</strong> 被 <strong>TPAMI</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年9月：</strong> 论文 <strong>Misalignment-Robust Mask-Guided Visual Reconstruction via Probabilistic Luminance Modeling for Shadow Removal</strong> 被 <strong>TMM</strong> 接收！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年8月：</strong> 论文 <strong>Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery</strong> 被 <strong>TCSVT</strong> 接收！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年7月：</strong> 论文 <strong>A Learning-aided Unsupervised Method for Sparse Aperture ISAR Imaging and Autofocusing</strong> 入选 <strong>ESI高被引论文</strong>！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年7月：</strong> 论文 <strong>Machines Serve Human: A Novel Variable Human-machine Collaborative Compression Framework</strong> 被 <strong>TIP</strong> 接收！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年6月：</strong> 论文 <strong>Efficient Image Dehazing via Prior-Guided Hierarchical Harmonization Network</strong> 被 <strong>TCSVT</strong> 接收！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年5月：</strong> 论文 <strong>Meta-learning based Domain Prior with Application to Optical-ISAR Image Translation</strong> 入选 <strong>ESI高被引论文</strong>！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年5月：</strong> 一篇论文被 <strong>ICML</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年5月：</strong> 论文 <strong>Spectrally Spatially Coupled Dynamic Reduction for Efficient Hyperspectral Image Super Resolution</strong> 被 <strong>TGRS</strong> 接收！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年4月：</strong> 论文 <strong>Metalearning-Based Alternating Minimization Algorithm for Nonconvex Optimization</strong> 入选 <strong>ESI高被引论文</strong>！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年4月：</strong> 论文 <strong>Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution</strong> 被 <strong>TPAMI</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年2月：</strong> 论文 <strong>Scan Clusters, Not Pixels: A Cluster-Centric Paradigm for Efficient Ultra-high-definition Image Restoration</strong> 被 <strong>CVPR 2026</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2026年1月：</strong> 祝贺杨志雄和孔得荣获批 <strong>湖南省自然科学基金青年学生基础研究项目</strong>！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年12月：</strong> 祝贺杨志雄获批 <strong>国家自然科学基金青年学生基础研究项目（博士研究生）</strong> ！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年12月：</strong> 论文 <strong>A prototype-based semi-supervised learning method for few-shot SAR target recognition</strong> 被 <strong>J-STARS</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年11月：</strong> 论文 <strong>Ultra-High-Definition Image Restoration via High Frequency Enhanced Transformer</strong> 被 <strong>TCSVT</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年11月：</strong> 论文 <strong>Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception</strong> 被 <strong>AAAI 2026</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年10月：</strong> 论文 <strong>A Learning-aided Unsupervised Method for Sparse Aperture ISAR Imaging and Autofocusing</strong> 被 <strong>TAES</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年9月：</strong> 论文 <strong>Luminance-Aware Statistical Quantization: Unsupervised Hierarchical Learning for Illumination Enhancement</strong> 被 <strong>NeurIPS 2025</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年6月：</strong> 一篇论文被 <strong>TIP</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年5月：</strong> TPAMI 2024 论文 <strong>Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation</strong> 入选 <strong>ESI高被引论文 (Top 1%)</strong> 及 <strong>热点论文 (Top 0.1%)</strong>。</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年4月：</strong> 两名本科生的工作被 <strong>GRSL</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2025年3月：</strong> 一篇论文被 <strong>ICML</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2024年12月：</strong> 论文 <strong>A Cross-Modal Multi-Attitude Framework for the Generation of Space Target ISAR Images</strong> 被 <strong>ICASSP</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2024年5月：</strong> 论文 <strong>Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation</strong> 被 <strong>TPAMI</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2024年3月：</strong> 论文 <strong>A Dynamic Kernel Prior Model for Unsupervised Blind Image Super-Resolution</strong> 被 <strong>CVPR</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2023年9月：</strong> 论文 <strong>Meta-Learning Based Domain Prior with Application to Optical-ISAR Image Translation</strong> 被 <strong>TCSVT</strong> 录用！</p></div></div><div class="news-item"><span aria-hidden="true" class="news-dot"></span><div class="news-body"><p><strong>2023年9月：</strong> 论文 <strong>Meta-Learning Based Alternating Minimization Algorithm for Nonconvex Optimization</strong> 被 <strong>TNNLS</strong> 录用！</p></div></div></div></div>
-<div class="page-section" id="publications-section">
-<h2>代表成果</h2>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of SPAN and SPANv2 super-resolution paper" decoding="async" loading="lazy" src="images/2026-IJCV.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Efficient Image Super-Resolution via Governed Residual Updates</span>
-Hongyuan Yu, Chen Wu, Long Peng, Siyang Yi, Changyuan Wen, Yuning Cui, Shengxi Li, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>
-<br/> <em>International Journal of Computer Vision</em>, 2026
-<p>This paper introduces governed residual updates for efficient image super-resolution, separating correction generation from how the complete correction-applied state enters subsequent propagation. Under a shared framework, SPAN uses an analytic parameter-free governor, while SPANv2 learns lightweight cross-channel admission. Experiments demonstrate favorable reconstruction quality-efficiency trade-offs and low on-device latency, with parameter-free transfer across CNN, Transformer, and state-space backbones. The SPANv2-based submission ranks first under the NTIRE Efficient SR Challenge protocol.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of EM-LVNet shadow removal paper" decoding="async" loading="lazy" src="images/2026-EM-LVNet.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Statistical Degradation State Modeling for Mask-free Shadow Removal</span>
-Zhixiong Yang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>, Yuxin Zhao, Shengxi Li, Shuanghui Zhang, Zhen Liu, Yaowen Fu, Weidong Jiang, and Yongxiang Liu
-<br/> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2026
-<br/> <a href="https://ieeexplore.ieee.org/abstract/document/11755446">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11755446">PDF</a> / <a href="https://github.com/XYLGroup/EM-LVNet">Code</a>
-<p>This paper represents shadows as physics-guided degradation states in the second-order statistical space of the Luminance-Variation domain. To address the non-orthogonal coupling between texture dispersion and illumination attenuation, an oblique decoupling mechanism extracts baseline attenuation and separates texture fluctuations from photometric uncertainty. The state representation is embedded in EM-LVNet, a deep-unrolled Generalized Expectation-Maximization architecture that alternates statistical prior inference with uncertainty-guided spatial restoration. Experiments demonstrate state-of-the-art mask-free restoration with compact computational overhead, superior cross-dataset generalization, and strong empirical inference idempotence.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of MCPT paper" decoding="async" loading="lazy" src="images/2026-MCPT.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery</span>
-<strong>Jingyuan Xia</strong>, Ruikang Hu, Ye Li, Zhixiong Yang, Xu Lan, Zhejun Lu
-<br/> <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2026
-<br/> <a href="https://ieeexplore.ieee.org/abstract/document/11664192">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11664192">PDF</a>
-<p>MCPT is a cross-modal pre-training framework that enables effective optical prior transfer for label-scarce SAR Generalized Category Discovery. This framework models cross-modal discrepancies in the frequency domain and employs discrepancy-aware feature refinement and contrastive alignment, improving SAR representation capability while achieving superior recognition performance across multiple mainstream datasets.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of prior-guided dehazing paper" decoding="async" loading="lazy" src="images/2026-TCSVT.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Efficient Image Dehazing via Prior-Guided Hierarchical Harmonization Network</span>
-                    Chen Wu, Xiongfei Su, Yuning Cui, Mingyue Cui, Wenqi Ren, Jianhou Gan, Xin Yuan, Yulun Zhang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>
-<br/> <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2026
-                    <br/> <a href="https://ieeexplore.ieee.org/document/11551587">Paper</a>
-<p>This paper proposes an efficient image dehazing network that embeds Dark Channel, Bright Channel, and Histogram Equalization priors as learnable operators rather than fixed shallow constraints. Through an asymmetric UNet with gated attention and dual bottlenecks, it hierarchically harmonizes physical priors with deep features, achieving state-of-the-art dehazing performance on 11 benchmarks with only 1.69M parameters and 17G FLOPs.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of S2CD-Net paper" decoding="async" loading="lazy" src="images/2026-S2CD-Net.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Spectrally Spatially Coupled Dynamic Reduction for Efficient Hyperspectral Image Super Resolution</span>
-                    Lingyu Zheng, <strong>Jingyuan Xia</strong>, Zhixiong Yang, Chen Wu, Shengxi Li, Xin Deng, Mai Xu<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup>
-<br/> <em>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</em>, 2026
-                    <br/> <a href="https://ieeexplore.ieee.org/document/11498434">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11498434">PDF</a> / <a href="https://github.com/XYLGroup/S2CD-Net">Code</a>
-<p>This paper proposes S$^2$CD-Net, a spectrally-spatially coupled dynamic lightweight network for hyperspectral image super-resolution. To address the high-dimensional redundancy and heavy computational cost of existing methods, S$^2$CD-Net adopts a coupled reduction and independent learning paradigm: spectral selection and spatial compression collaboratively reduce cross-dimensional redundancy, while lightweight SS2D scanners perform efficient global modeling on compact spectral and spatial sequences. Experiments show that S$^2$CD-Net achieves competitive or superior reconstruction quality with significantly fewer parameters and lower computational complexity, offering an effective performance-efficiency trade-off for edge deployment.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of BKSR paper" decoding="async" loading="lazy" src="images/2026-TPAMI-BKSR.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution</span>
-                    Zhixiong Yang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>, Shengxi Li, Lingyu Zheng, Shuanghui Zhang, Li Liu, Yaowen Fu, Yongxiang Liu
-                    <br/> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2026
-                    <br/> <a href="https://ieeexplore.ieee.org/document/11475666">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11475666">PDF</a> / <a href="https://github.com/XYLGroup/BKSR">Code</a>
-<p>This paper proposes BKSR, an unsupervised blind hyperspectral image super-resolution framework built on a unified BKX-HMM model. By jointly optimizing band selection, kernel estimation, and image restoration through stochastic band exploration, test-time kernel learning, and robust restoration, it effectively addresses unknown degradations while alleviating the conventional complexity-performance trade-off.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of CVPR 2026 paper" decoding="async" loading="lazy" src="images/2026-CVPR.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Scan Clusters, Not Pixels: A Cluster-Centric Paradigm for Efficient Ultra-high-definition Image Restoration</span>
-                    Chen Wu, Ling Wang, Zhuoran Zheng, Yuning Cui, Zhixiong Yang, Xiangyu Chen, Yue Zhang, Weidong Jiang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>
-<br/> <em>CVPR</em>, 2026
-                     <br/> <a href="https://arxiv.org/pdf/2602.21917v1.pdf">PDF</a> / <a href="https://github.com/5chen/C2SSM">Code</a>
-<p>This paper introduces C²SSM, a novel visual state space model for ultra-high-definition (UHD) image restoration. Unlike existing methods that scan every pixel, C²SSM adopts a cluster-centric paradigm: it first aggregates pixels into semantic clusters, then performs global modeling only on the cluster centroids, and finally diffuses the context back to all pixels. This significantly reduces computational cost while preserving high-quality restoration. Experiments on five UHD tasks show state-of-the-art performance with much lower complexity.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of PATK paper" decoding="async" loading="lazy" src="images/2026-AAAI-PATK.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception</span>
-                    Huaizhang Liao, Zhixiong Yang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>, Yuheng Sun, Yue Zhang, Shengxi Li, Yongxiang Liu
-                    <br/> <em>AAAI</em>, 2026
-                    <br/> <a href="https://ojs.aaai.org/index.php/AAAI/article/view/39517">Paper</a> / <a href="https://ojs.aaai.org/index.php/AAAI/article/view/39517/43478">PDF</a> / <a href="https://github.com/XYLGroup/PATK">Code</a>
-<p>PATK reformulates time series tokenization as a physics-aware semantic segmentation process over dual-domain signal distributions, leveraging a hidden Markov modeling mechanism to dynamically adapt token boundaries and achieve robust, interpretable representation learning across diverse temporal domains.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of HiFormer paper" decoding="async" loading="lazy" src="images/2025-TCSVT.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Ultra-High-Definition Image Restoration via High Frequency Enhanced Transformer</span>
-                    Chen Wu, Ling Wang, Zhuoran Zheng, Weidong Jiang, Yuning Cui<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup>, <strong>Jingyuan Xia</strong>
-<br/> <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2025
-                    <br/> <a href="https://ieeexplore.ieee.org/abstract/document/11263975">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=11263975">PDF</a>
-<p>HiFormer is a dual-branch Transformer architecture designed for Ultra-High-Definition (UHD) image restoration. It combines a high-resolution branch that preserves fine details using directionally-sensitive large-kernel convolutions with a low-resolution branch that models global context via self-attention. This collaboration effectively compensates for high-frequency losses caused by downsampling and attention mechanisms, enabling efficient and high-fidelity restoration on consumer-grade GPUs.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of LASQ paper" decoding="async" loading="lazy" src="images/2025-NeurIPS-LASQ.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Luminance-Aware Statistical Quantization: Unsupervised Hierarchical Learning for Illumination Enhancement</span>
-                    Derong Kong, Zhixiong Yang, Shengxi Li, Shuaifeng Zhi, Li Liu, Zhen Liu, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>
-<br/> <em>NeurIPS</em>, 2025
-                    <br/> <a href="https://neurips.cc/virtual/2025/poster/118433" target="_blank">Paper</a> / <a href="https://arxiv.org/pdf/2511.01510" target="_blank">PDF</a> / <a href="https://github.com/XYLGroup/LASQ" target="_blank">Code</a>
-<p>LASQ reformulates low-light image enhancement as a statistical sampling process over hierarchical luminance distributions, leveraging a diffusion-based forward process to autonomously model luminance transitions and achieve unsupervised, generalizable light restoration across diverse illumination conditions.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of MLMC paper" decoding="async" loading="lazy" src="images/2024-TPAMI.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation</span>
-<strong>Jingyuan Xia</strong>, Zhixiong Yang<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup>, Shengxi Li, Shuanghui Zhang<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup>, Yaowen Fu, Deniz Gündüz, Xiang Li
-                    <br/> <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2024
-                    <br/> <a href="https://ieeexplore.ieee.org/document/10533864">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10533864">PDF</a> / <a href="https://github.com/XYLGroup/MLMC">Code</a>
-<p>This paper proposes a plug-and-play blind image super-resolution method based on the Meta-learning and Markov Chain Monte Carlo, which contributes to preventing bad local optimal solutions from the optimization perspective.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of DKP paper" decoding="async" loading="lazy" src="images/2024-CVPR-poster.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">A Dynamic Kernel Prior Model for Unsupervised Blind Image Super-Resolution</span>
-                    Zhixiong Yang, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>, Shengxi Li, Xinghua Huang, Shuanghui Zhang, Zhen Liu, Yaowen Fu, Yongxiang Liu
-                    <br/> <em>CVPR</em>, 2024
-                    <br/> <a href="https://arxiv.org/abs/2404.15620">Paper</a> / <a href="https://arxiv.org/pdf/2404.15620">PDF</a> / <a href="https://github.com/XYLGroup/DKP">Code</a>
-<p>The proposed DKP is a plug-and-play kernel estimation tool, which can be combined with the off-the-shelf image restoration model, e.g., DIP and Diffusion model, to realize unsupervised blind image super-resolution.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of MLDP paper" decoding="async" loading="lazy" src="images/2023-TCSVT-MLDP.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Meta-learning based Domain Prior with Application to Optical-ISAR Image Translation</span>
-Huaizhang Liao, <strong>Jingyuan Xia<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup></strong>, Zhixiong Yang, Fulin Pan, Zhen Liu, Yongxiang Liu
-                    <br/> <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2023
-                    <br/> <a href="https://ieeexplore.ieee.org/document/10261220">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10261220">PDF</a> / <a href="https://github.com/XYLGroup/MLDP">Code</a>
-<p>The proposed MLDP aims to realize the image translation from optical domain to ISAR domain. To generate realistic ISAR images, MLDP learns the scattering distribution features and the classification identifying features in physical and task perspectives. Meanwhile, MLDP applies the meta-learning strategy to improve its generalization ability to generate ISAR images under limited training samples.</p>
-</div>
-</div>
-<div class="publication-row">
-<div class="publication-image">
-<img alt="Preview of MLAM paper" decoding="async" loading="lazy" src="images/2023-TNNLS-MLAM-two-level.png"/>
-<div class="view-overlay">View</div>
-</div>
-<div class="publication-text">
-<span class="papertitle">Metalearning-Based Alternating Minimization Algorithm for Nonconvex Optimization</span>
-<strong>Jingyuan Xia</strong>, Shengxi Li, Jun-Jie Huang<sup title="Corresponding author" aria-label="Corresponding author">&#9993;</sup>, Zhixiong Yang, Imad M. Jaimoukha, Deniz Gündüz
-                    <br/> <em>IEEE Transactions on Neural Networks and Learning Systems</em>, 2023
-                    <br/> <a href="https://ieeexplore.ieee.org/document/9760074">Paper</a> / <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=9760074">PDF</a> / <a href="https://github.com/XYLGroup/MLAM">Code</a>
-<p>This paper proposes a meta-learning-based alternating minimization (MLAM) method for nonconvex problems of multiple variables, which aims to minimize a part of the global losses over iterations instead of carrying minimization on each subproblem, and it tends to learn an adaptive strategy to replace the handcrafted counterpart resulting in advance on superior performance.</p>
-</div>
-</div>
-</div>
-<div class="footer-note">
-<p>感谢 Dr. Jon Barron 分享本网页<a href="https://github.com/jonbarron/jonbarron_website">源代码</a>。</p>
-</div>
-</div>
-<div id="lightbox">
-<img alt="Enlarged publication image" src=""/>
-</div>
-<div class="copy-toast" id="copyToast" role="status" aria-live="polite">邮箱地址已复制</div>
-
-<button aria-label="回到顶部" id="backToTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m18 15-6-6-6 6"></path></svg></button><script>
-// ==========================================
-// 团队照片墙配置（PPT轮播图）- 懒加载优化版
-// ==========================================
-const rawActivityPhotos = Array.from({length: 71}, (_, i) => `activity/${i + 1}.webp`);
-
-function shuffleArray(array) {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-}
-
-const activityPhotos = shuffleArray(rawActivityPhotos);
-let currentSlide = 0;
-let slideInterval = null;
-
-function lazyLoadImage(index) {
-    const slides = document.querySelectorAll('.carousel-slide');
-    if (!slides[index]) return;
-    const img = slides[index].querySelector('img');
-    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
-}
-
-function stopSlideShow() {
-    if (slideInterval) {
-        clearInterval(slideInterval);
-        slideInterval = null;
-    }
-}
-
-function startSlideShow() {
-    stopSlideShow();
-    if (activityPhotos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    slideInterval = setInterval(() => changeSlide(1), 4000);
-}
-
-function changeSlide(direction) {
-    const slides = document.querySelectorAll('.carousel-slide');
-    if (!slides.length) return;
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + direction + slides.length) % slides.length;
-    lazyLoadImage(currentSlide);
-    lazyLoadImage((currentSlide + 1) % slides.length);
-    slides[currentSlide].classList.add('active');
-}
-
-function initCarousel() {
-    const section = document.getElementById('photo-wall-section');
-    const container = document.getElementById('carousel-container');
-    if (!section || !container || !activityPhotos.length) {
-        if (section) section.style.display = 'none';
-        return;
-    }
-
-    section.style.display = 'block';
-    container.setAttribute('tabindex', '0');
-    container.setAttribute('aria-label', '团队风采轮播图');
-
-    let slidesHtml = '';
-    activityPhotos.forEach((src, index) => {
-        const activeClass = index === 0 ? 'active' : '';
-        slidesHtml += `<div class="carousel-slide ${activeClass}"><img data-src="${src}" alt="Activity Photo ${index + 1}" decoding="async"></div>`;
-    });
-
-    container.innerHTML = slidesHtml + `
-        <button class="carousel-btn prev" type="button" aria-label="上一张" onclick="changeSlide(-1)">&#10094;</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张" onclick="changeSlide(1)">&#10095;</button>`;
-
-    lazyLoadImage(currentSlide);
-    lazyLoadImage((currentSlide + 1) % activityPhotos.length);
-    startSlideShow();
-
-    container.addEventListener('mouseenter', stopSlideShow);
-    container.addEventListener('mouseleave', startSlideShow);
-    container.addEventListener('focusin', stopSlideShow);
-    container.addEventListener('focusout', startSlideShow);
-    container.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); changeSlide(1); }
-    });
-
-    let touchstartX = 0;
-    let touchendX = 0;
-    container.addEventListener('touchstart', e => {
-        touchstartX = e.changedTouches[0].screenX;
-        stopSlideShow();
-    }, {passive: true});
-    container.addEventListener('touchend', e => {
-        touchendX = e.changedTouches[0].screenX;
-        if (touchendX < touchstartX - 50) changeSlide(1);
-        if (touchendX > touchstartX + 50) changeSlide(-1);
-        startSlideShow();
-    }, {passive: true});
-}
-
-// ==========================================
-// 论文大图查看器 (Lightbox)
-// ==========================================
-function initLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    if (!lightbox) return;
-    const lightboxImg = lightbox.querySelector('img');
-    const publicationImages = document.querySelectorAll('.publication-image');
-
-    function openLightbox(imageContainer) {
-        const originalImg = imageContainer.querySelector('img');
-        if (!originalImg) return;
-        lightboxImg.setAttribute('src', originalImg.getAttribute('src'));
-        lightboxImg.setAttribute('alt', originalImg.getAttribute('alt') || 'Enlarged publication image');
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        requestAnimationFrame(() => {
-            lightbox.style.opacity = '1';
-            lightboxImg.style.transform = 'scale(1)';
-        });
-    }
-
-    function closeLightbox() {
-        lightbox.style.opacity = '0';
-        lightboxImg.style.transform = 'scale(.94)';
-        document.body.style.overflow = '';
-        setTimeout(() => lightbox.classList.remove('active'), 220);
-    }
-
-    publicationImages.forEach(imageContainer => {
-        imageContainer.setAttribute('tabindex', '0');
-        imageContainer.setAttribute('role', 'button');
-        imageContainer.setAttribute('aria-label', '查看论文配图大图');
-        imageContainer.addEventListener('click', () => openLightbox(imageContainer));
-        imageContainer.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(imageContainer); }
-        });
-    });
-
-    lightbox.addEventListener('click', closeLightbox);
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-    });
-}
-
-// ==========================================
-// 邮箱复制交互
-// ==========================================
-function initEmailCopy() {
-    const button = document.querySelector('.copy-email-btn');
-    const toast = document.getElementById('copyToast');
-    if (!button) return;
-
-    let toastTimer = null;
-    const showToast = (message) => {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
-    };
-
-    button.addEventListener('click', async () => {
-        const email = button.dataset.email || '';
-        if (!email) return;
-        try {
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(email);
-            } else {
-                const area = document.createElement('textarea');
-                area.value = email;
-                area.setAttribute('readonly', '');
-                area.style.position = 'fixed';
-                area.style.opacity = '0';
-                document.body.appendChild(area);
-                area.select();
-                document.execCommand('copy');
-                area.remove();
-            }
-            showToast('邮箱地址已复制');
-        } catch (error) {
-            showToast('复制失败，请手动复制邮箱');
-        }
-    });
-}
-
-// ==========================================
-// 章节导航高亮 + 回到顶部
-// ==========================================
-function initPageNavigation() {
-    const sections = ['about-section','photo-wall-section','news-section','publications-section']
-        .map(id => document.getElementById(id)).filter(Boolean);
-    const navLinks = document.querySelectorAll('.section-drip-nav a, .mobile-section-nav a');
-
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            const visible = entries
-                .filter(e => e.isIntersecting)
-                .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (!visible) return;
-            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`));
-        }, {rootMargin: '-18% 0px -62% 0px', threshold: [0, .15, .35, .6]});
-        sections.forEach(section => observer.observe(section));
-    }
-
-    const backToTop = document.getElementById('backToTop');
-    if (backToTop) {
-        const update = () => backToTop.classList.toggle('visible', window.scrollY > 520);
-        window.addEventListener('scroll', update, {passive: true});
-        update();
-        backToTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
-    }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    initCarousel();
-    initLightbox();
-    initEmailCopy();
-    initPageNavigation();
-});
-</script>
+    <div class="container home-content">
+        <div class="home-grid">
+            <section id="publications-section" aria-labelledby="selected-heading">
+                <div class="section-head">
+                    <h2 class="section-heading" id="selected-heading">代表工作</h2>
+                    <a class="section-link" href="publications.html">查看更多代表工作 <span class="link-arrow" aria-hidden="true"></span></a>
+                </div>
+                <div class="feature-carousel" data-feature-carousel>
+                    <div class="feature-viewport" id="featured-work-slides" data-feature-viewport>
+                        <!-- 将某项代表工作的 data-home-featured 设为 true 即可加入首页轮播。 -->
+                        <div class="feature-stack" data-feature-track>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-IJCV.png" data-preview-title="Efficient Image Super-Resolution via Governed Residual Updates" aria-label="Efficient Image Super-Resolution via Governed Residual Updates配图，查看大图">
+                                    <img src="images/previews/2026-ijcv.webp" width="840" height="351" alt="Preview of SPAN and SPANv2 super-resolution paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IJCV · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-ijcv">Efficient Image Super-Resolution via Governed Residual Updates</a></h3>
+                                    <p class="paper-summary">研究如何控制超分辨率模型中的残差更新，在重建质量与运行效率之间取得平衡。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-ijcv">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-EM-LVNet.png" data-preview-title="Statistical Degradation State Modeling for Mask-free Shadow Removal" aria-label="Statistical Degradation State Modeling for Mask-free Shadow Removal配图，查看大图">
+                                    <img src="images/previews/2026-em-lvnet.webp" width="840" height="388" alt="Preview of EM-LVNet shadow removal paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TPAMI · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-em-lvnet">Statistical Degradation State Modeling for Mask-free Shadow Removal</a></h3>
+                                    <p class="paper-summary">将阴影建模为退化状态，结合光照与纹理信息，实现无需阴影掩码的图像去阴影。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-em-lvnet">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/abstract/document/11755446" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/EM-LVNet" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-MCPT.png" data-preview-title="Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery" aria-label="Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery配图，查看大图">
+                                    <img src="images/previews/2026-mcpt.webp" width="657" height="640" alt="Preview of MCPT paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TCSVT · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-mcpt">Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery</a></h3>
+                                    <p class="paper-summary">将光学图像中的先验知识迁移到 SAR 数据，帮助识别标注稀缺场景中的新类别。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-mcpt">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/abstract/document/11664192" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-TCSVT.png" data-preview-title="Efficient Image Dehazing via Prior-Guided Hierarchical Harmonization Network" aria-label="Efficient Image Dehazing via Prior-Guided Hierarchical Harmonization Network配图，查看大图">
+                                    <img src="images/previews/2026-tcsvt.webp" width="840" height="381" alt="Preview of prior-guided dehazing paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TCSVT · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-tcsvt">Efficient Image Dehazing via Prior-Guided Hierarchical Harmonization Network</a></h3>
+                                    <p class="paper-summary">将暗通道、亮通道和直方图均衡等先验融入网络，用于高效的单幅图像去雾。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-tcsvt">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/11551587" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-S2CD-Net.png" data-preview-title="Spectrally Spatially Coupled Dynamic Reduction for Efficient Hyperspectral Image Super Resolution" aria-label="Spectrally Spatially Coupled Dynamic Reduction for Efficient Hyperspectral Image Super Resolution配图，查看大图">
+                                    <img src="images/previews/2026-s2cd-net.webp" width="840" height="556" alt="Preview of S2CD-Net paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TGRS · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-s2cd-net">Spectrally Spatially Coupled Dynamic Reduction for Efficient Hyperspectral Image Super Resolution</a></h3>
+                                    <p class="paper-summary">通过波段选择和空间压缩降低高光谱数据的冗余，用轻量模型完成超分辨率重建。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-s2cd-net">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/11498434" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/S2CD-Net" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="true">
+                                <a class="paper-image" href="images/2026-TPAMI-BKSR.png" data-preview-title="Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution" aria-label="Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution配图，查看大图">
+                                    <img src="images/previews/2026-tpami-bksr.webp" width="840" height="363" alt="Preview of BKSR paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TPAMI · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-tpami-bksr">Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution</a></h3>
+                                    <p class="paper-summary">联合估计波段与模糊核，在未知退化条件下实现无监督高光谱超分辨率。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-tpami-bksr">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/11475666" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/BKSR" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2026-CVPR.png" data-preview-title="Scan Clusters, Not Pixels: A Cluster-Centric Paradigm for Efficient Ultra-high-definition Image Restoration" aria-label="Scan Clusters, Not Pixels: A Cluster-Centric Paradigm for Efficient Ultra-high-definition Image Restoration配图，查看大图">
+                                    <img src="images/previews/2026-cvpr.webp" width="840" height="540" alt="Preview of CVPR 2026 paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">CVPR · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-cvpr">Scan Clusters, Not Pixels: A Cluster-Centric Paradigm for Efficient Ultra-high-definition Image Restoration</a></h3>
+                                    <p class="paper-summary">利用语义聚类减少超高清图像中需要建模的像素，提高图像恢复效率。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-cvpr">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://github.com/5chen/C2SSM" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2026-AAAI-PATK.png" data-preview-title="Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception" aria-label="Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception配图，查看大图">
+                                    <img src="images/previews/2026-aaai-patk.webp" width="840" height="609" alt="Preview of PATK paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">AAAI · 2026</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2026-aaai-patk">Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception</a></h3>
+                                    <p class="paper-summary">利用物理特征自适应划分时间序列，在保留关键动态信息的同时生成可解释的时序表示。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2026-aaai-patk">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ojs.aaai.org/index.php/AAAI/article/view/39517" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/PATK" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2025-TCSVT.png" data-preview-title="Ultra-High-Definition Image Restoration via High Frequency Enhanced Transformer" aria-label="Ultra-High-Definition Image Restoration via High Frequency Enhanced Transformer配图，查看大图">
+                                    <img src="images/previews/2025-tcsvt.webp" width="840" height="427" alt="Preview of HiFormer paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TCSVT · 2025</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2025-tcsvt">Ultra-High-Definition Image Restoration via High Frequency Enhanced Transformer</a></h3>
+                                    <p class="paper-summary">结合空间学习与高频增强，恢复超高清图像中的全局结构和细节。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2025-tcsvt">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/abstract/document/11263975" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2025-NeurIPS-LASQ.png" data-preview-title="Luminance-Aware Statistical Quantization: Unsupervised Hierarchical Learning for Illumination Enhancement" aria-label="Luminance-Aware Statistical Quantization: Unsupervised Hierarchical Learning for Illumination Enhancement配图，查看大图">
+                                    <img src="images/previews/2025-neurips-lasq.webp" width="840" height="405" alt="Preview of LASQ paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">NeurIPS · 2025</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2025-neurips-lasq">Luminance-Aware Statistical Quantization: Unsupervised Hierarchical Learning for Illumination Enhancement</a></h3>
+                                    <p class="paper-summary">通过多尺度亮度统计表征和量化，实现无监督低光照图像增强。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2025-neurips-lasq">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://neurips.cc/virtual/2025/poster/118433" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/LASQ" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2024-TPAMI.png" data-preview-title="Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation" aria-label="Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation配图，查看大图">
+                                    <img src="images/previews/2024-tpami.webp" width="840" height="595" alt="Preview of MLMC paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TPAMI · 2024</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2024-tpami">Blind Super-Resolution Via Meta-Learning and Markov Chain Monte Carlo Simulation</a></h3>
+                                    <p class="paper-summary">结合元学习与马尔可夫链蒙特卡洛方法，解决退化未知的盲超分辨率问题。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2024-tpami">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/10533864" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/MLMC" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2024-CVPR-poster.png" data-preview-title="A Dynamic Kernel Prior Model for Unsupervised Blind Image Super-Resolution" aria-label="A Dynamic Kernel Prior Model for Unsupervised Blind Image Super-Resolution配图，查看大图">
+                                    <img src="images/previews/2024-cvpr-poster.webp" width="840" height="420" alt="Preview of DKP paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">CVPR · 2024</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2024-cvpr-poster">A Dynamic Kernel Prior Model for Unsupervised Blind Image Super-Resolution</a></h3>
+                                    <p class="paper-summary">为无监督盲图像超分辨率建模动态模糊核先验。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2024-cvpr-poster">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://arxiv.org/abs/2404.15620" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/DKP" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2023-TCSVT-MLDP.png" data-preview-title="Meta-learning based Domain Prior with Application to Optical-ISAR Image Translation" aria-label="Meta-learning based Domain Prior with Application to Optical-ISAR Image Translation配图，查看大图">
+                                    <img src="images/previews/2023-tcsvt-mldp.webp" width="840" height="278" alt="Preview of MLDP paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TCSVT · 2023</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2023-tcsvt-mldp">Meta-learning based Domain Prior with Application to Optical-ISAR Image Translation</a></h3>
+                                    <p class="paper-summary">用元学习获取领域先验，处理光学图像与 ISAR 图像之间的转换。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2023-tcsvt-mldp">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/10261220" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/MLDP" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="feature" data-home-featured="false">
+                                <a class="paper-image" href="images/2023-TNNLS-MLAM-two-level.png" data-preview-title="Metalearning-Based Alternating Minimization Algorithm for Nonconvex Optimization" aria-label="Metalearning-Based Alternating Minimization Algorithm for Nonconvex Optimization配图，查看大图">
+                                    <img src="images/previews/2023-tnnls-mlam-two-level.webp" width="840" height="505" alt="Preview of MLAM paper" loading="lazy" decoding="async">
+                                </a>
+                                <div class="feature-copy">
+                                    <p class="paper-meta">IEEE TNNLS · 2023</p>
+                                    <h3 class="paper-title" lang="en"><a href="publications.html#paper-2023-tnnls-mlam-two-level">Metalearning-Based Alternating Minimization Algorithm for Nonconvex Optimization</a></h3>
+                                    <p class="paper-summary">借助元学习设计求解非凸问题的交替最小化算法。</p>
+                                    <div class="paper-links">
+                                        <a href="publications.html#paper-2023-tnnls-mlam-two-level">成果详情 <span class="link-arrow" aria-hidden="true"></span></a>
+                                        <a href="https://ieeexplore.ieee.org/document/9760074" class="paper-link-icon paper-link-icon-paper" aria-label="论文页面" title="论文页面"></a>
+                                        <a href="https://github.com/XYLGroup/MLAM" class="paper-link-icon paper-link-icon-code" aria-label="GitHub 代码仓库" title="GitHub 代码仓库"></a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="side-stack">
+                <section class="side-panel news-panel" id="news-section" aria-labelledby="news-heading">
+                    <div class="section-head">
+                        <h2 class="section-heading" id="news-heading">新闻动态</h2>
+                        <a class="section-link" href="news.html">查看更多新闻 <span class="link-arrow" aria-hidden="true"></span></a>
+                    </div>
+                    <ul class="news-list news-brief" tabindex="0" aria-label="新闻动态列表，可上下滚动">
+                        <li>
+                            <a href="news.html#news-2026-12-13c581e6">
+                                <time datetime="2026-12">2026.12</time>
+                                <span>伍宸获批<strong>国家自然科学基金青年学生基础研究项目</strong></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-12-e0122b05">
+                                <time datetime="2026-12">2026.12</time>
+                                <span><strong>Efficient Image Super-Resolution via Governed Residual Updates</strong> 获 <strong>IJCV</strong> 录用</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-12-81faa262">
+                                <time datetime="2026-12">2026.12</time>
+                                <span><strong>From Fusion to Governance</strong> 获 <strong>AAAI 2027</strong> 录用</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-12-af4d5dd5">
+                                <time datetime="2026-12">2026.12</time>
+                                <span><strong>Causality-Relaxed Mamba for Image Restoration</strong> 获 <strong>AAAI 2027</strong> 录用</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-12-c8305c55">
+                                <time datetime="2026-12">2026.12</time>
+                                <span><strong>LightSPIN</strong> 获 <strong>AAAI 2027</strong> 录用</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-11-064d78ca">
+                                <time datetime="2026-11">2026.11</time>
+                                <span>论文 <strong>Band-kernel Stochastic Learning for Unsupervised Blind Hyperspectral Image Super-Resolution</strong> 入选 <strong>ESI热点论文 (Top 0.1%)</strong> ！</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-10-7df4718a">
+                                <time datetime="2026-10">2026.10</time>
+                                <span>本科生工作 <strong>U²LCD: Unsupervised Underwater Luminance and Color-Correction Diffusion Model</strong> 被 <strong>PRL</strong> 录用！</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-10-35f18fcf">
+                                <time datetime="2026-10">2026.10</time>
+                                <span>论文 <strong>Statistical Degradation State Modeling for Mask-free Shadow Removal</strong> 被 <strong>TPAMI</strong> 录用！</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-09-5b362f46">
+                                <time datetime="2026-09">2026.09</time>
+                                <span>论文 <strong>Misalignment-Robust Mask-Guided Visual Reconstruction via Probabilistic Luminance Modeling for Shadow Removal</strong> 被 <strong>TMM</strong> 接收！</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news.html#news-2026-08-f0fdb89a">
+                                <time datetime="2026-08">2026.08</time>
+                                <span>论文 <strong>Unlocking Optical Prior: Spectrum-Guided Knowledge Transfer for SAR Generalized Category Discovery</strong> 被 <strong>TCSVT</strong> 接收！</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <section class="side-panel" id="photo-wall-section" data-gallery-count="71" aria-labelledby="photos-heading">
+                    <div class="section-head">
+                        <h2 class="section-heading" id="photos-heading">团队风采</h2>
+                        <a class="section-link" href="activity/58.webp" data-open-album data-gallery-image="58" data-preview-title="团队相册">浏览相册 <span class="link-arrow" aria-hidden="true"></span></a>
+                    </div>
+                    <div class="photo-carousel" data-photo-carousel>
+                        <div class="photo-viewport" data-photo-viewport id="team-photo-slides">
+                            <a class="photo-slide" href="activity/58.webp" data-photo-slide data-gallery-image="58" data-preview-title="团队相册" aria-label="在相册中查看第 58 张照片">
+                                <img src="images/previews/activity-58.webp" width="800" height="600" alt="青年学者研讨会合影" loading="lazy" decoding="async">
+                            </a>
+                            <button class="photo-arrow photo-arrow-previous" type="button" data-photo-previous aria-label="上一张团队照片" aria-controls="team-photo-slides team-photo-thumbnails" hidden></button>
+                            <button class="photo-arrow photo-arrow-next" type="button" data-photo-next aria-label="下一张团队照片" aria-controls="team-photo-slides team-photo-thumbnails" hidden></button>
+                        </div>
+                        <div class="photo-thumbnails" id="team-photo-thumbnails" data-photo-thumbnails role="group" aria-label="团队风采缩略图">
+                            <a class="photo-thumb" href="activity/1.webp" data-photo-choice="1" data-preview-src="images/previews/activity-1.webp" aria-label="查看第 1 张照片">
+                                <img src="images/previews/team-thumbs/1.webp" width="150" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/2.webp" data-photo-choice="2" data-preview-src="images/previews/activity-2.webp" aria-label="查看第 2 张照片">
+                                <img src="images/previews/team-thumbs/2.webp" width="50" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/3.webp" data-photo-choice="3" data-preview-src="images/previews/activity-3.webp" aria-label="查看第 3 张照片">
+                                <img src="images/previews/team-thumbs/3.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/4.webp" data-photo-choice="4" data-preview-src="images/previews/activity-4.webp" aria-label="查看第 4 张照片">
+                                <img src="images/previews/team-thumbs/4.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/5.webp" data-photo-choice="5" data-preview-src="images/previews/activity-5.webp" aria-label="查看第 5 张照片">
+                                <img src="images/previews/team-thumbs/5.webp" width="50" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/6.webp" data-photo-choice="6" data-preview-src="images/previews/activity-6.webp" aria-label="查看第 6 张照片">
+                                <img src="images/previews/team-thumbs/6.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/7.webp" data-photo-choice="7" data-preview-src="images/previews/activity-7.webp" aria-label="查看第 7 张照片">
+                                <img src="images/previews/team-thumbs/7.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/8.webp" data-photo-choice="8" data-preview-src="images/previews/activity-8.webp" aria-label="查看第 8 张照片">
+                                <img src="images/previews/team-thumbs/8.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/9.webp" data-photo-choice="9" data-preview-src="images/previews/activity-9.webp" aria-label="查看第 9 张照片">
+                                <img src="images/previews/team-thumbs/9.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/10.webp" data-photo-choice="10" data-preview-src="images/previews/activity-10.webp" aria-label="查看第 10 张照片">
+                                <img src="images/previews/team-thumbs/10.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/11.webp" data-photo-choice="11" data-preview-src="images/previews/activity-11.webp" aria-label="查看第 11 张照片">
+                                <img src="images/previews/team-thumbs/11.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/12.webp" data-photo-choice="12" data-preview-src="images/previews/activity-12.webp" aria-label="查看第 12 张照片">
+                                <img src="images/previews/team-thumbs/12.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/13.webp" data-photo-choice="13" data-preview-src="images/previews/activity-13.webp" aria-label="查看第 13 张照片">
+                                <img src="images/previews/team-thumbs/13.webp" width="168" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/14.webp" data-photo-choice="14" data-preview-src="images/previews/activity-14.webp" aria-label="查看第 14 张照片">
+                                <img src="images/previews/team-thumbs/14.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/15.webp" data-photo-choice="15" data-preview-src="images/previews/activity-15.webp" aria-label="查看第 15 张照片">
+                                <img src="images/previews/team-thumbs/15.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/16.webp" data-photo-choice="16" data-preview-src="images/previews/activity-16.webp" aria-label="查看第 16 张照片">
+                                <img src="images/previews/team-thumbs/16.webp" width="199" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/17.webp" data-photo-choice="17" data-preview-src="images/previews/activity-17.webp" aria-label="查看第 17 张照片">
+                                <img src="images/previews/team-thumbs/17.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/18.webp" data-photo-choice="18" data-preview-src="images/previews/activity-18.webp" aria-label="查看第 18 张照片">
+                                <img src="images/previews/team-thumbs/18.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/19.webp" data-photo-choice="19" data-preview-src="images/previews/activity-19.webp" aria-label="查看第 19 张照片">
+                                <img src="images/previews/team-thumbs/19.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/20.webp" data-photo-choice="20" data-preview-src="images/previews/activity-20.webp" aria-label="查看第 20 张照片">
+                                <img src="images/previews/team-thumbs/20.webp" width="129" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/21.webp" data-photo-choice="21" data-preview-src="images/previews/activity-21.webp" aria-label="查看第 21 张照片">
+                                <img src="images/previews/team-thumbs/21.webp" width="129" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/22.webp" data-photo-choice="22" data-preview-src="images/previews/activity-22.webp" aria-label="查看第 22 张照片">
+                                <img src="images/previews/team-thumbs/22.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/23.webp" data-photo-choice="23" data-preview-src="images/previews/activity-23.webp" aria-label="查看第 23 张照片">
+                                <img src="images/previews/team-thumbs/23.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/24.webp" data-photo-choice="24" data-preview-src="images/previews/activity-24.webp" aria-label="查看第 24 张照片">
+                                <img src="images/previews/team-thumbs/24.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/25.webp" data-photo-choice="25" data-preview-src="images/previews/activity-25.webp" aria-label="查看第 25 张照片">
+                                <img src="images/previews/team-thumbs/25.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/26.webp" data-photo-choice="26" data-preview-src="images/previews/activity-26.webp" aria-label="查看第 26 张照片">
+                                <img src="images/previews/team-thumbs/26.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/27.webp" data-photo-choice="27" data-preview-src="images/previews/activity-27.webp" aria-label="查看第 27 张照片">
+                                <img src="images/previews/team-thumbs/27.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/28.webp" data-photo-choice="28" data-preview-src="images/previews/activity-28.webp" aria-label="查看第 28 张照片">
+                                <img src="images/previews/team-thumbs/28.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/29.webp" data-photo-choice="29" data-preview-src="images/previews/activity-29.webp" aria-label="查看第 29 张照片">
+                                <img src="images/previews/team-thumbs/29.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/30.webp" data-photo-choice="30" data-preview-src="images/previews/activity-30.webp" aria-label="查看第 30 张照片">
+                                <img src="images/previews/team-thumbs/30.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/31.webp" data-photo-choice="31" data-preview-src="images/previews/activity-31.webp" aria-label="查看第 31 张照片">
+                                <img src="images/previews/team-thumbs/31.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/32.webp" data-photo-choice="32" data-preview-src="images/previews/activity-32.webp" aria-label="查看第 32 张照片">
+                                <img src="images/previews/team-thumbs/32.webp" width="63" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/33.webp" data-photo-choice="33" data-preview-src="images/previews/activity-33.webp" aria-label="查看第 33 张照片">
+                                <img src="images/previews/team-thumbs/33.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/34.webp" data-photo-choice="34" data-preview-src="images/previews/activity-34.webp" aria-label="查看第 34 张照片">
+                                <img src="images/previews/team-thumbs/34.webp" width="63" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/35.webp" data-photo-choice="35" data-preview-src="images/previews/activity-35.webp" aria-label="查看第 35 张照片">
+                                <img src="images/previews/team-thumbs/35.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/36.webp" data-photo-choice="36" data-preview-src="images/previews/activity-36.webp" aria-label="查看第 36 张照片">
+                                <img src="images/previews/team-thumbs/36.webp" width="152" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/37.webp" data-photo-choice="37" data-preview-src="images/previews/activity-37.webp" aria-label="查看第 37 张照片">
+                                <img src="images/previews/team-thumbs/37.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/38.webp" data-photo-choice="38" data-preview-src="images/previews/activity-38.webp" aria-label="查看第 38 张照片">
+                                <img src="images/previews/team-thumbs/38.webp" width="249" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/39.webp" data-photo-choice="39" data-preview-src="images/previews/activity-39.webp" aria-label="查看第 39 张照片">
+                                <img src="images/previews/team-thumbs/39.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/40.webp" data-photo-choice="40" data-preview-src="images/previews/activity-40.webp" aria-label="查看第 40 张照片">
+                                <img src="images/previews/team-thumbs/40.webp" width="150" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/41.webp" data-photo-choice="41" data-preview-src="images/previews/activity-41.webp" aria-label="查看第 41 张照片">
+                                <img src="images/previews/team-thumbs/41.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/42.webp" data-photo-choice="42" data-preview-src="images/previews/activity-42.webp" aria-label="查看第 42 张照片">
+                                <img src="images/previews/team-thumbs/42.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/43.webp" data-photo-choice="43" data-preview-src="images/previews/activity-43.webp" aria-label="查看第 43 张照片">
+                                <img src="images/previews/team-thumbs/43.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/44.webp" data-photo-choice="44" data-preview-src="images/previews/activity-44.webp" aria-label="查看第 44 张照片">
+                                <img src="images/previews/team-thumbs/44.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/45.webp" data-photo-choice="45" data-preview-src="images/previews/activity-45.webp" aria-label="查看第 45 张照片">
+                                <img src="images/previews/team-thumbs/45.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/46.webp" data-photo-choice="46" data-preview-src="images/previews/activity-46.webp" aria-label="查看第 46 张照片">
+                                <img src="images/previews/team-thumbs/46.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/47.webp" data-photo-choice="47" data-preview-src="images/previews/activity-47.webp" aria-label="查看第 47 张照片">
+                                <img src="images/previews/team-thumbs/47.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/48.webp" data-photo-choice="48" data-preview-src="images/previews/activity-48.webp" aria-label="查看第 48 张照片">
+                                <img src="images/previews/team-thumbs/48.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/49.webp" data-photo-choice="49" data-preview-src="images/previews/activity-49.webp" aria-label="查看第 49 张照片">
+                                <img src="images/previews/team-thumbs/49.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/50.webp" data-photo-choice="50" data-preview-src="images/previews/activity-50.webp" aria-label="查看第 50 张照片">
+                                <img src="images/previews/team-thumbs/50.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/51.webp" data-photo-choice="51" data-preview-src="images/previews/activity-51.webp" aria-label="查看第 51 张照片">
+                                <img src="images/previews/team-thumbs/51.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/52.webp" data-photo-choice="52" data-preview-src="images/previews/activity-52.webp" aria-label="查看第 52 张照片">
+                                <img src="images/previews/team-thumbs/52.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/53.webp" data-photo-choice="53" data-preview-src="images/previews/activity-53.webp" aria-label="查看第 53 张照片">
+                                <img src="images/previews/team-thumbs/53.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/54.webp" data-photo-choice="54" data-preview-src="images/previews/activity-54.webp" aria-label="查看第 54 张照片">
+                                <img src="images/previews/team-thumbs/54.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/55.webp" data-photo-choice="55" data-preview-src="images/previews/activity-55.webp" aria-label="查看第 55 张照片">
+                                <img src="images/previews/team-thumbs/55.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/56.webp" data-photo-choice="56" data-preview-src="images/previews/activity-56.webp" aria-label="查看第 56 张照片">
+                                <img src="images/previews/team-thumbs/56.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/57.webp" data-photo-choice="57" data-preview-src="images/previews/activity-57.webp" aria-label="查看第 57 张照片">
+                                <img src="images/previews/team-thumbs/57.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/58.webp" data-photo-choice="58" data-preview-src="images/previews/activity-58.webp" aria-label="查看第 58 张照片" aria-current="true">
+                                <img src="images/previews/team-thumbs/58.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/59.webp" data-photo-choice="59" data-preview-src="images/previews/activity-59.webp" aria-label="查看第 59 张照片">
+                                <img src="images/previews/team-thumbs/59.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/60.webp" data-photo-choice="60" data-preview-src="images/previews/activity-60.webp" aria-label="查看第 60 张照片">
+                                <img src="images/previews/team-thumbs/60.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/61.webp" data-photo-choice="61" data-preview-src="images/previews/activity-61.webp" aria-label="查看第 61 张照片">
+                                <img src="images/previews/team-thumbs/61.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/62.webp" data-photo-choice="62" data-preview-src="images/previews/activity-62.webp" aria-label="查看第 62 张照片">
+                                <img src="images/previews/team-thumbs/62.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/63.webp" data-photo-choice="63" data-preview-src="images/previews/activity-63.webp" aria-label="查看第 63 张照片">
+                                <img src="images/previews/team-thumbs/63.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/64.webp" data-photo-choice="64" data-preview-src="images/previews/activity-64.webp" aria-label="查看第 64 张照片">
+                                <img src="images/previews/team-thumbs/64.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/65.webp" data-photo-choice="65" data-preview-src="images/previews/activity-65.webp" aria-label="查看第 65 张照片">
+                                <img src="images/previews/team-thumbs/65.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/66.webp" data-photo-choice="66" data-preview-src="images/previews/activity-66.webp" aria-label="查看第 66 张照片">
+                                <img src="images/previews/team-thumbs/66.webp" width="199" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/67.webp" data-photo-choice="67" data-preview-src="images/previews/activity-67.webp" aria-label="查看第 67 张照片">
+                                <img src="images/previews/team-thumbs/67.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/68.webp" data-photo-choice="68" data-preview-src="images/previews/activity-68.webp" aria-label="查看第 68 张照片">
+                                <img src="images/previews/team-thumbs/68.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/69.webp" data-photo-choice="69" data-preview-src="images/previews/activity-69.webp" aria-label="查看第 69 张照片">
+                                <img src="images/previews/team-thumbs/69.webp" width="149" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/70.webp" data-photo-choice="70" data-preview-src="images/previews/activity-70.webp" aria-label="查看第 70 张照片">
+                                <img src="images/previews/team-thumbs/70.webp" width="84" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                            <a class="photo-thumb" href="activity/71.webp" data-photo-choice="71" data-preview-src="images/previews/activity-71.webp" aria-label="查看第 71 张照片">
+                                <img src="images/previews/team-thumbs/71.webp" width="176" height="112" alt="" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                    </div>
+                    <!-- 按原图编号补充 date 和 content。留空的字段在相册内省略。 -->
+                    <script type="application/json" id="team-photo-details">
+                        {
+                            "58": {
+                                "date": "",
+                                "content": "青年学者研讨会合影"
+                            },
+                            "56": {
+                                "date": "",
+                                "content": "学术报告现场"
+                            },
+                            "47": {
+                                "date": "",
+                                "content": "团队户外合影"
+                            },
+                            "27": {
+                                "date": "",
+                                "content": "毕业纪念合影"
+                            },
+                            "46": {
+                                "date": "",
+                                "content": "海报交流现场"
+                            }
+                        }
+                    </script>
+                </section>
+            </div>
+        </div>
+        <details class="biography" id="full-bio">
+            <summary>
+                <h2 class="biography-summary-heading">
+                    <span class="section-heading">完整个人简介和培养理念</span>
+                    <span class="biography-toggle" aria-hidden="true">
+                        <span class="biography-expand-label">展开</span>
+                        <span class="biography-collapse-label">收起</span>
+                        <span class="link-arrow"></span>
+                    </span>
+                </h2>
+            </summary>
+            <div class="biography-content">
+                <section class="biography-card biography-intro" id="bio-experience" aria-labelledby="bio-experience-title">
+                    <h3 id="bio-experience-title">科研经历</h3>
+                    <p>我是一名扎根于人工智能与信号处理交叉领域的科研工作者，现任国防科技大学电子科学学院副教授（博导）。我于2020年在伦敦帝国理工学院取得博士学位，本硕皆师从国防科技大学电子科学学院黎湘院士。</p>
+                </section>
+                <section class="biography-card" id="bio-research" aria-labelledby="bio-research-title">
+                    <h3 id="bio-research-title">研究方向与学术追求</h3>
+                    <p class="biography-deck">在理论与真实物理世界的交汇处“死磕”</p>
+                    <p>我的研究根植于机器学习理论的底层逻辑（特别是统计学习与优化理论）。博士期间，我主攻传统非凸优化理论与神经网络模型的深度结合，建立了一套“学习辅助的灰箱优化”理论体系，致力于在完整保留问题模型的前提下，实现无监督、无预训练的逆问题求解。</p>
+                    <p>如今，课题组的研究进一步聚焦与延伸，旨在解决智能体与多模态大模型（VLM）在垂直场景中的落地难题。我们的应用主战场包括：</p>
+                    <ul class="biography-points">
+                        <li><strong>底层视觉：</strong>复杂条件下的图像与视频增强、恢复；</li>
+                        <li><strong>时序信号分析：</strong>雷达信号、传感器数据等高维时间序列解析；</li>
+                        <li><strong>目标检测识别：</strong>复杂物理场景下的高鲁棒性目标感知。</li>
+                    </ul>
+                    <p>在学术品味上，我们坚守“理论与工程并重”——既追求具备高度可解释性的理论创新，更注重解决真实物理世界中的复杂信号处理难题。因为我极度享受与学生共探前沿的快感，课题组的科研图景会始终紧贴最新技术浪潮，进行破局与应用创新。</p>
+                </section>
+                <section class="biography-card" id="bio-mentoring" aria-labelledby="bio-mentoring-title">
+                    <h3 id="bio-mentoring-title">人才培养理念</h3>
+                    <p class="biography-deck">授人以渔，重塑系统性科研思维</p>
+                    <p>我极度排斥学术投机主义与精致利己主义，更享受“从零开始”培养真正热爱科研的学者。比起单纯的知识灌输，我更看重“授人以渔”。你的第一项科研工作，我会亲自给方案、推代码、逐字rewrite论文；但在中后期，我期待你能独立自主地向未知的科技深水区发起冲锋。</p>
+                    <p>我将“严谨、踏实、讲逻辑、有条理、知辩证”具象化为课题组的方法论基石，并贯穿培养始终：</p>
+                    <ul class="biography-points">
+                        <li><strong>严谨：</strong>对数据和推导心存敬畏，绝不放过任何一个异常的实验结果；</li>
+                        <li><strong>踏实：</strong>摒弃浮躁，在代码的泥土与浩瀚的文献中夯实底层基础；</li>
+                        <li><strong>讲逻辑：</strong>构建清晰的科研叙事，知其然，更知其所以然；</li>
+                        <li><strong>有条理：</strong>在多线任务与海量实验中，保持拆解问题、有条不紊的工程管理能力；</li>
+                        <li><strong>知辩证：</strong>以辩证的科学方法论审视每一场失败与突破，打破思维定势。</li>
+                    </ul>
+                    <p>我希望你在这里收获的不仅仅是几篇高水平Paper，更是系统性探索未知的底层能力，以及日积跬步、以致千里的成长满足感。</p>
+                </section>
+                <section class="biography-card biography-team" id="bio-team" aria-labelledby="bio-team-title">
+                    <h3 id="bio-team-title">个人性格与团队文化</h3>
+                    <p class="biography-deck">锋芒与温情并存</p>
+                    <p>关于我这个人：嘴碎、性急、嗓门大、好为人师；毒舌、强势、讲原则、爱请吃饭。</p>
+                    <p>我自己读博时淋过雨，所以绝不会给你泼开水。但在科研标准上，我信奉“金杯共汝饮，学术不相饶”。生活里，我们可以一起开黑、旅游，见天地、见众生、见自己；但在学术上，我对质量与逻辑的把控绝对苛刻。</p>
+                    <p>关于支撑条件：得益于团队承担的重大科研任务，我们拥有远超基础教学需求的充沛计算资源（高性能GPU集群）、一流的实验环境以及充足的学术交流经费，足以支撑你任何富有想象力的科研尝试。在任务安排上，个人科研课题与项目工作的时间配比严格控制在8:2，我们用完备的软硬件保障，坚定守护你的自由探索空间。</p>
+                </section>
+                <section class="biography-card biography-contact" id="bio-contact" aria-labelledby="bio-contact-title">
+                    <h3 id="bio-contact-title">写在最后</h3>
+                    <p>我不挑剔你的科研基础。只要你是踏实勤奋、自我驱动的坚守者，坚信“功不唐捐、玉汝于成”，我们就是同路人。</p>
+                    <p>欢迎随时通过邮件与我联系，咨询任何你感兴趣的课题方向或团队招录细节。</p>
+                    <a class="section-link biography-email" href="mailto:j.xia10@nudt.edu.cn">邮件联系 <span class="link-arrow" aria-hidden="true"></span></a>
+                </section>
+            </div>
+        </details>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p><strong>夏靖远</strong> · 国防科技大学电子科学学院</p>
+        <p><a href="mailto:j.xia10@nudt.edu.cn">联系邮箱</a> · <a href="#top">返回顶部</a></p>
+        <p>感谢 <a href="https://github.com/jonbarron/jonbarron_website" lang="en">Jon Barron</a> 分享原始主页模板。</p>
+    </div>
+</footer>
+<dialog class="image-viewer" data-image-viewer aria-labelledby="viewer-title">
+    <div class="image-viewer-inner">
+        <div class="viewer-top">
+            <h2 id="viewer-title" data-viewer-title>查看大图</h2>
+            <div class="viewer-controls">
+                <button type="button" data-previous-image hidden>上一张</button>
+                <button type="button" data-next-image hidden>下一张</button>
+                <button type="button" data-close-viewer autofocus>关闭</button>
+            </div>
+        </div>
+        <div data-viewer-media></div>
+        <p class="viewer-status" data-viewer-status aria-live="polite" hidden></p>
+        <p class="viewer-date" data-viewer-date hidden></p>
+        <p class="viewer-caption" data-viewer-caption hidden></p>
+    </div>
+</dialog>
 </body>
 </html>
